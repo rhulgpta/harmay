@@ -8,8 +8,8 @@ const GROUND = "#e5e5e5";
 export default function NotFound() {
   return (
     <div className="on-light relative flex min-h-screen flex-col text-black" style={{ background: GROUND }}>
-      <SiteHeader variant="fill" ground={GROUND} />
-      <main className="te-page flex flex-1 flex-col items-center justify-center pt-[34vw] pb-[20vw] text-center md:pt-[13vw] md:pb-[8vw]">
+      <SiteHeader />
+      <main className="te-page flex flex-1 flex-col items-center justify-center pt-[34vw] pb-[20vw] text-center md:pt-[9.6vw] md:pb-[8vw]">
         <MissingPageMark ground={GROUND} className="w-[36vw] text-[var(--te-yellow)] md:w-[13.5vw]" />
         <h1 className="light mt-[9vw] text-[7vw] leading-[8.4vw] md:mt-[3.4vw] md:text-[min(2.6vw,40px)] md:leading-[min(3.1vw,48px)]">
           sorry, we can&apos;t find the page you

@@ -198,7 +198,7 @@
     --space-md: calc(0.0153061 * var(--cw));
     --space-lg: calc(0.0229592 * var(--cw));
     --space-xl: calc(0.0459184 * var(--cw));
-    --header-height: calc(0.0816327 * var(--cw));
+    --header-height: calc(0.048 * var(--cw));
     --radius-te: 0;
   }
 }
@@ -223,7 +223,7 @@ body {
 .fs-40 { font-size: var(--fs-40); line-height: var(--lh-40); }
 .thin { font-weight: 100; }
 .light { font-weight: 300; }
-/* Page names in the nav and footer: a touch heavier than the hairline weight. */
+/* Nav and footer text. In Inter, 200 has the same stroke thickness as teenage.engineering's nav. */
 .nav-head { font-weight: 200; }
 
 .te-page {
@@ -261,48 +261,6 @@ body {
 @media (width >= 768px) {
   .desktop-only { display: block; }
   .mobile-only { display: none; }
-}
-
-/* The console button at the right end of the nav bar: compact, with slightly rounded corners. */
-.nav-tile {
-  display: flex;
-  align-items: center;
-  gap: 0.7vw;
-  padding: 0 0.85vw;
-  border: 1px solid currentColor;
-  border-radius: 0.6vw;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
-}
-.nav-tile-fill { background: #000; border-color: #000; color: #fff; }
-.nav-tile-fill:hover { background: transparent; color: #000; }
-.nav-tile-line:hover { background: #000; border-color: #000; color: #fff; }
-.nav-tile-outline:hover { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
-.nav-tile-solid { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
-.nav-tile-solid:hover { background: transparent; color: #f1f2f2; }
-
-/* Nav icons touch the edges of their boxes; let strokes on those edges draw in full instead of being cut in half. */
-header svg { overflow: visible; }
-
-/* Robot arm in the nav: rests at 45 degrees, its highest point, and dips down and back in a slow,
-   eased cycle while .nav-run is set, so nothing rises above the heading. */
-.arm-a { transform: rotate(-45deg); }
-@keyframes arm-a {
-  0%, 100% { transform: rotate(-45deg); }
-  45%, 58% { transform: rotate(-80deg); }
-}
-/* The two gripper fingers close and open once per cycle. */
-@keyframes arm-f1 {
-  0%, 40%, 72%, 100% { transform: translateY(0); }
-  48%, 62% { transform: translateY(0.9px); }
-}
-@keyframes arm-f2 {
-  0%, 40%, 72%, 100% { transform: translateY(0); }
-  48%, 62% { transform: translateY(-0.9px); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .nav-run .arm-a { animation: arm-a 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-  .nav-run .arm-f1 { animation: arm-f1 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-  .nav-run .arm-f2 { animation: arm-f2 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */

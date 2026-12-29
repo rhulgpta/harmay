@@ -13,9 +13,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Harmay Industries", template: "%s | Harmay Industries" },
+  title: { default: "Harmay Industries Pvt. Ltd.", template: "%s | Harmay Industries" },
   description:
-    "Harmay Industries builds autonomous systems and robotics for defence.",
+    "Harmay Industries Pvt. Ltd. builds autonomous systems and robotics for defence.",
 };
 
 export const viewport: Viewport = {

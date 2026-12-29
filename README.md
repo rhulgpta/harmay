@@ -1,13 +1,14 @@
-# Harmay Industries
+# Harmay Industries Pvt. Ltd.
 
-Company site for Harmay Industries: autonomous systems and robotics for defence. The design follows the Bramer site, without the hero video.
+Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics for defence. The design follows the Bramer site, without the hero video.
 
 ## Before launch
 
 - `src/lib/site.ts`: add the email and address. The enquiry form stays off until there is an email.
 - `src/components/backed-by.tsx`: add partner logos, or remove the section.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
-- `/products`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
+- `/land`, `/software`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
+- The nav list is in `src/lib/nav.ts`. The boxes are placeholders for icons, and the product names (sarathi, ratha, sutra) are working names.
 
 ## Stack
 

@@ -6,14 +6,14 @@ import { ADDRESS_LINES, EMAIL_TEXT, mailto } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "privacy",
-  description: "How Harmay Industries stores a cookie choice in this browser.",
+  description: "How Harmay Industries Pvt. Ltd. stores a cookie choice in this browser.",
 };
 
 export default function PrivacyPage() {
   return (
     <div className="relative min-h-screen bg-white text-black">
-      <SiteHeader variant="fill" />
-      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[12vw] md:pb-[8vw]">
+      <SiteHeader rule />
+      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[8.6vw] md:pb-[8vw]">
         <h1 className="fs-40 thin">privacy</h1>
         <div className="fs-20 light mt-[6vw] max-w-[88vw] text-[#272727] md:mt-[2.4vw] md:max-w-[46vw]">
           <p>
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
             them.
           </p>
           <p className="mt-[4vw] md:mt-[1.4vw]">
-            Harmay Industries keeps the choice on this device. the site does not sell personal information, and it
+            Harmay Industries Pvt. Ltd. keeps the choice on this device. the site does not sell personal information, and it
             does not load performance or marketing tags before you accept them.
           </p>
           <p className="mt-[4vw] md:mt-[1.4vw]">

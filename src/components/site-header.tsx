@@ -1,149 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import {
-  ArmIcon,
-  HarmayLogo,
-  CompanyIcon,
-  CompassIcon,
-  ConsoleIcon,
-  CaliperIcon,
-  type NavVariant,
-} from "@/components/nav-icons";
+import { useEffect, useState } from "react";
+import { HarmayLogo } from "@/components/nav-icons";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { NAV, type NavItem } from "@/lib/nav";
 
-const groups = [
-  {
-    label: "products",
-    href: "/products",
-    links: [
-      { label: "unmanned systems", href: "/products#unmanned-systems" },
-      { label: "surveillance", href: "/products#surveillance" },
-      { label: "sensors", href: "/products#sensors" },
-    ],
-  },
-  {
-    label: "research",
-    href: "/research",
-    links: [
-      { label: "publications", href: "/research#publications" },
-      { label: "patents", href: "/research#patents" },
-      { label: "whitepapers", href: "/research#whitepapers" },
-    ],
-  },
-  {
-    label: "work",
-    href: "/work",
-    links: [
-      { label: "projects", href: "/work#projects" },
-      { label: "systems developed", href: "/work#systems" },
-      { label: "software developed", href: "/work#software" },
-    ],
-  },
-  {
-    label: "company",
-    href: "/company",
-    links: [
-      { label: "about & contact", href: "/contact" },
-      { label: "open roles", href: "/contact#work-with-us" },
-      { label: "downloads", href: "/downloads" },
-    ],
-  },
-];
-
-// Icons run from the top of the heading letters to the baseline of the third sub-link.
-const ICON_TOP = "1.28vw";
-const ICON_H = "5.66vw";
-
-// Horizontal offsets in vw, measured against the 980px design grid.
-const X = {
-  brand: 4.59,
-  icon: [16.2, 33.2, 49.48, 65.63],
-  text: [21.12, 37.35, 52.72, 71.79],
-};
-
-export function SiteHeader({ variant = "fill", ground }: { variant?: NavVariant; ground?: string }) {
-  // "fill" and "line" are for light pages; `ground` is the page colour when it is not white.
-  const light = variant === "fill" || variant === "line";
-  const color = light ? "text-black" : "text-[#f1f2f2]";
-
-  // The icon animations start when the cursor enters the bar and always finish
-  // their current cycle, even if the cursor has already left.
-  const [running, setRunning] = useState(false);
-  const hovering = useRef(false);
-
+/** `dark` is for black pages; `rule` draws a hairline under the bar on plain white ones. */
+export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rule?: boolean }) {
   return (
     <>
       <header
-        onMouseEnter={() => {
-          hovering.current = true;
-          setRunning(true);
-        }}
-        onMouseLeave={() => {
-          hovering.current = false;
-        }}
-        onAnimationIteration={(e) => {
-          if (e.animationName === "arm-a" && !hovering.current) setRunning(false);
-        }}
-        className={`${running ? "nav-run " : ""}desktop-only absolute inset-x-0 top-0 z-40 border-b ${variant === "fill" && !ground ? "border-[var(--rule)]" : "border-transparent"} ${color}`}
-        style={{ height: "var(--header-height)", "--nav-ground": ground ?? "#fff" } as React.CSSProperties}
+        className={`desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
+        style={{ height: "var(--header-height)" }}
       >
-        <nav aria-label="main" className="relative h-full w-full">
-          <Link href="/" aria-label="harmay, home" className="absolute" style={{ left: `${X.brand}vw`, top: "3.35vw", width: "9.93vw" }}>
+        <nav aria-label="main" className="nav-head te-page flex h-full items-center justify-between">
+          <Link href="/" aria-label="harmay industries, home" className="w-[9.4vw] flex-none">
             <HarmayLogo className="block h-auto w-full" />
           </Link>
-
-          <Link href="/products" aria-label="products" tabIndex={-1} className="absolute" style={{ left: `${X.icon[0]}vw`, top: ICON_TOP, height: ICON_H, width: "4.47vw" }}>
-            <ArmIcon variant={variant} className="h-full w-full" />
-          </Link>
-          <Link href="/research" aria-label="research" tabIndex={-1} className="absolute" style={{ left: `${X.icon[1]}vw`, top: ICON_TOP, height: ICON_H, width: "3.65vw" }}>
-            <CompassIcon variant={variant} className="h-full w-full" />
-          </Link>
-          <Link href="/work" aria-label="work" tabIndex={-1} className="absolute" style={{ left: `${X.icon[2]}vw`, top: ICON_TOP, height: ICON_H, width: "2.74vw" }}>
-            <CaliperIcon variant={variant} className="h-full w-full" />
-          </Link>
-          {/* The company block links as a whole to /company; the briefcase and dial have their own targets. */}
-          <div className="absolute" style={{ left: `${X.icon[3]}vw`, top: ICON_TOP, height: ICON_H, width: "5.66vw" }}>
-            <Link href="/company" aria-label="company" tabIndex={-1} className="block h-full w-full">
-              <CompanyIcon variant={variant} className="h-full w-full" />
-            </Link>
-            <Link href="/contact#work-with-us" aria-label="open roles" tabIndex={-1} className="absolute bottom-0 left-0 h-[48%] w-[48%]" />
-            <Link href="/contact" aria-label="contact" tabIndex={-1} className="absolute right-0 bottom-0 h-[48%] w-[48%]" />
-          </div>
-
-          {groups.map((g, i) => (
-            <div key={g.label} className="absolute" style={{ left: `${X.text[i]}vw`, top: "0.95vw" }}>
-              <Link href={g.href} className="block nav-head te-link" style={{ fontSize: "1.84vw", lineHeight: "2.1vw" }}>
-                {g.label}
-              </Link>
-              <ul style={{ marginTop: "0.95vw" }}>
-                {g.links.map((l) => (
-                  <li key={l.label}>
-                    <Link href={l.href} className="block te-link light" style={{ fontSize: "0.86vw", lineHeight: "1.05vw" }}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {NAV.map((g) => (
+            <NavGroup key={g.label} group={g} />
           ))}
-
-          {/* One compact button to the contact page, centred on the icons like the logo. Desktop only. */}
-          <Link
-            href="/contact"
-            className={`nav-tile nav-tile-${variant} absolute`}
-            style={{ right: "4.59vw", top: "2.76vw", height: "2.7vw" }}
-          >
-            <ConsoleIcon variant={variant} style={{ height: "1.65vw", width: "auto", flex: "none" }} />
-            <span className="nav-head whitespace-nowrap" style={{ fontSize: "1.6vw", lineHeight: 1, paddingBottom: "0.1vw" }}>
-              contact
-            </span>
-          </Link>
         </nav>
       </header>
-      <MobileHeader dark={!light} />
+      <MobileHeader dark={dark} />
     </>
+  );
+}
+
+/** One group, laid out sideways: icon box, name, then its links stacked beside the name. */
+function NavGroup({ group: g }: { group: NavItem }) {
+  const name = "text-[1.7vw] leading-[2.2vw]";
+  return (
+    <div className="flex flex-none items-center gap-[0.7vw]">
+      {/* Placeholder for the new icon. */}
+      <span aria-hidden className="block size-[2.2vw] flex-none border border-current" />
+      {g.href ? (
+        <Link href={g.href} className={`te-link ${name}`}>
+          {g.label}
+        </Link>
+      ) : (
+        <span className={name}>{g.label}</span>
+      )}
+      <ul className="text-[0.86vw] leading-[1.1vw] whitespace-nowrap">
+        {g.links.map((l) => (
+          <li key={l.label}>
+            {l.href ? (
+              <Link href={l.href} className="te-link">
+                {l.label}
+              </Link>
+            ) : (
+              <span className="opacity-60">{l.label}</span>
+            )}
+            {/* A lone product has room for its description on the second line. */}
+            {l.note && <span className={`opacity-60 ${g.links.length === 1 ? "block" : ""}`}> {l.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -204,34 +118,35 @@ function MobileHeader({ dark }: { dark: boolean }) {
               <path d="M1.5 1.5 L22.5 22.5 M22.5 1.5 L1.5 22.5" />
             </svg>
           </SheetClose>
-          <nav className="flex min-h-full flex-col justify-between" style={{ padding: "16vw 6vw 8vw" }}>
-            {/* The list and the contact button stay together at the top; the logo sits at the bottom. */}
-            <div>
+          <nav aria-label="main" className="nav-head flex min-h-full flex-col justify-between" style={{ padding: "16vw 6vw 8vw" }}>
+            {/* The list sits at the top, the logo at the bottom. */}
             <ul>
-              {groups.map((g) => (
+              {NAV.map((g) => (
                 <li key={g.label} className="border-t border-[#272727]" style={{ paddingTop: "3vw", paddingBottom: "4vw" }}>
-                  <Link href={g.href} onClick={() => setMenu(false)} className="nav-head block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
-                    {g.label}
-                  </Link>
-                  <div className="flex flex-wrap" style={{ gap: "1vw 4vw", marginTop: "1.5vw" }}>
-                    {g.links.map((l) => (
-                      <Link key={l.label} href={l.href} onClick={() => setMenu(false)} className="light text-[#a1a7af]" style={{ fontSize: "4vw" }}>
-                        {l.label}
-                      </Link>
-                    ))}
+                  {g.href ? (
+                    <Link href={g.href} onClick={() => setMenu(false)} className="block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
+                      {g.label}
+                    </Link>
+                  ) : (
+                    <span className="block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
+                      {g.label}
+                    </span>
+                  )}
+                  <div className="flex flex-col text-[4vw] text-[#a1a7af]" style={{ gap: "1vw", marginTop: "1.5vw" }}>
+                    {g.links.map((l) =>
+                      l.href ? (
+                        <Link key={l.label} href={l.href} onClick={() => setMenu(false)}>
+                          {l.label}
+                          {l.note && <span className="text-[#767676]"> {l.note}</span>}
+                        </Link>
+                      ) : (
+                        <span key={l.label} className="text-[#767676]">{l.label}</span>
+                      ),
+                    )}
                   </div>
                 </li>
               ))}
             </ul>
-            <Link
-            href="/contact"
-              onClick={() => setMenu(false)}
-              className="light mt-[6vw] flex h-[14vw] w-full items-center justify-center gap-[3vw] rounded-[2vw] bg-[#b2b2b2] text-[6.4vw] text-[#0f0e12]"
-            >
-              <ConsoleIcon variant="fill" style={{ height: "6vw", width: "auto" }} />
-              contact
-            </Link>
-            </div>
             <HarmayLogo className="mx-auto mt-[10vw] w-[40vw] text-[#b2b2b2]" />
           </nav>
         </SheetContent>

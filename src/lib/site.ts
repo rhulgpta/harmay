@@ -3,7 +3,7 @@
  * While a value is empty the site shows a "to be added" marker in its place,
  * and the enquiry form stays off until there is an email to send to.
  */
-export const COMPANY = "Harmay Industries";
+export const COMPANY = "Harmay Industries Pvt. Ltd.";
 export const EMAIL: string = "";
 export const ADDRESS: string[] = [];
 

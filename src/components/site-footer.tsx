@@ -4,10 +4,10 @@ import { HarmayLogo } from "@/components/nav-icons";
 import { ADDRESS_LINES } from "@/lib/site";
 
 const links = [
-  { label: "products", href: "/products" },
+  { label: "land", href: "/land" },
+  { label: "software", href: "/software" },
   { label: "research", href: "/research" },
   { label: "work", href: "/work" },
-  { label: "company", href: "/company" },
   { label: "open roles", href: "/contact#work-with-us" },
   { label: "privacy", href: "/privacy" },
   { label: "contact", href: "/contact" },
@@ -33,7 +33,7 @@ export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: 
               </li>
             ))}
           </ul>
-          <p className="fs-15 nav-head col-span-3 text-right">©2026 harmay industries</p>
+          <p className="fs-15 nav-head col-span-3 text-right">©2026 harmay industries pvt. ltd.</p>
         </div>
       </footer>
 
@@ -61,7 +61,7 @@ export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: 
         <div className="grid grid-cols-3 items-start text-[#a1a7af]">
           <div className="fs-15 light">
             <p>copyright ©</p>
-            <p>harmay industries</p>
+            <p>harmay industries pvt. ltd.</p>
             <p>all rights reserved</p>
           </div>
           <div />

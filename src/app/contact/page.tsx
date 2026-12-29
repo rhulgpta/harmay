@@ -8,7 +8,7 @@ import { ADDRESS_LINES, COMPANY, EMAIL_TEXT, mailto } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Harmay Industries, request a pilot, or ask about working with us.",
+  description: "Contact Harmay Industries Pvt. Ltd., request a pilot, or ask about working with us.",
 };
 
 // The page sits on one flat grey with no rules between its parts.
@@ -22,9 +22,9 @@ export default async function ContactPage() {
   const roles = await getPublished("jobs");
   return (
     <div className="on-light relative flex min-h-screen flex-col text-black" style={{ background: GROUND }}>
-      <SiteHeader variant="line" ground={GROUND} />
+      <SiteHeader />
       <main className="flex flex-1 flex-col">
-        <section className="te-page flex flex-col items-center pt-[34vw] text-center md:pt-[13vw]">
+        <section className="te-page flex flex-col items-center pt-[34vw] text-center md:pt-[9.6vw]">
           <DialMark className="w-[42vw] text-[var(--te-blue)] md:w-[13vw]" />
           <h1 className={`${heading} mt-[9vw] md:mt-[3.4vw]`}>contact us.</h1>
         </section>
