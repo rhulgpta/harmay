@@ -7,7 +7,8 @@ Company site for Harmay Industries: autonomous systems and robotics for defence.
 - `src/lib/site.ts`: add the email and address. The enquiry form stays off until there is an email.
 - `src/components/backed-by.tsx`: add partner logos, or remove the section.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
-- `/products`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
+- `/land`, `/software`, `/missions`, `/company` and `/work` are linked but not built, so they show the page-not-found screen.
+- `src/lib/nav.ts`: the menu, with product names, short notes and which drawing each one uses.
 
 ## Stack
 

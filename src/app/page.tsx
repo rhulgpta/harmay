@@ -9,7 +9,7 @@ const heroLink = "light text-[4.6vw] text-[var(--te-orange)] te-link md:text-[mi
 export default function Home() {
   return (
     <div className="on-light relative flex min-h-screen flex-col bg-white text-black">
-      <SiteHeader variant="solid" />
+      <SiteHeader dark />
       <main className="flex flex-1 flex-col">
         {/* The hero fills the first screen in plain black: white heading at the top, orange links at the bottom. */}
         <section className="relative flex min-h-[100svh] flex-col items-center justify-between bg-black pt-[34vw] pb-[16vw] text-center md:pt-[12vw] md:pb-[4vw]">

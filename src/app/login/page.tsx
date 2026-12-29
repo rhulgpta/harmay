@@ -17,7 +17,7 @@ async function SkipIfSignedIn() {
 export default function LoginPage() {
   return (
     <div className="on-light relative flex min-h-screen flex-col bg-white text-black">
-      <SiteHeader variant="fill" />
+      <SiteHeader />
       <main className="te-page flex flex-1 flex-col items-center pt-[34vw] pb-[20vw] text-center md:pt-[13vw] md:pb-[8vw]">
         <h1 className="light uppercase text-[5.4vw] leading-[6.4vw] md:text-[min(2.45vw,40px)] md:leading-[min(3.1vw,51px)]">log in</h1>
         <p className="light mt-3 mb-10 text-sm text-[#4d4d4d]">for harmay staff, to manage what the site shows.</p>

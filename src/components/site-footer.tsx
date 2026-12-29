@@ -1,16 +1,14 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { HarmayLogo } from "@/components/nav-icons";
+import { NAV } from "@/lib/nav";
 import { ADDRESS_LINES } from "@/lib/site";
 
 const links = [
-  { label: "products", href: "/products" },
-  { label: "research", href: "/research" },
-  { label: "work", href: "/work" },
-  { label: "company", href: "/company" },
-  { label: "open roles", href: "/contact#work-with-us" },
-  { label: "privacy", href: "/privacy" },
-  { label: "contact", href: "/contact" },
+  ...NAV.map(({ label, href }) => ({ label, href })),
+  { label: "Careers", href: "/contact#work-with-us" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: string }) {

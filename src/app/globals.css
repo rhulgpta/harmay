@@ -198,7 +198,7 @@
     --space-md: calc(0.0153061 * var(--cw));
     --space-lg: calc(0.0229592 * var(--cw));
     --space-xl: calc(0.0459184 * var(--cw));
-    --header-height: calc(0.0816327 * var(--cw));
+    --header-height: clamp(64px, 5.6vw, 88px);
     --radius-te: 0;
   }
 }
@@ -263,46 +263,32 @@ body {
   .mobile-only { display: none; }
 }
 
-/* The console button at the right end of the nav bar: compact, with slightly rounded corners. */
-.nav-tile {
-  display: flex;
-  align-items: center;
-  gap: 0.7vw;
-  padding: 0 0.85vw;
+/* Nav bar and its panel share these columns, so the drawings line up under the names. */
+.nav-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 3fr;
+  column-gap: clamp(20px, 2.8vw, 44px);
+}
+.nav-item,
+.nav-contact { font-size: clamp(15px, 1.25vw, 19px); }
+.nav-contact {
   border: 1px solid currentColor;
-  border-radius: 0.6vw;
+  border-radius: 6px;
+  padding: 0.4em 1em 0.45em;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-.nav-tile-fill { background: #000; border-color: #000; color: #fff; }
-.nav-tile-fill:hover { background: transparent; color: #000; }
-.nav-tile-line:hover { background: #000; border-color: #000; color: #fff; }
-.nav-tile-outline:hover { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
-.nav-tile-solid { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
-.nav-tile-solid:hover { background: transparent; color: #f1f2f2; }
+.nav-contact:hover { background: var(--te-orange); border-color: var(--te-orange); color: #000; }
 
-/* Nav icons touch the edges of their boxes; let strokes on those edges draw in full instead of being cut in half. */
-header svg { overflow: visible; }
-
-/* Robot arm in the nav: rests at 45 degrees, its highest point, and dips down and back in a slow,
-   eased cycle while .nav-run is set, so nothing rises above the heading. */
-.arm-a { transform: rotate(-45deg); }
-@keyframes arm-a {
-  0%, 100% { transform: rotate(-45deg); }
-  45%, 58% { transform: rotate(-80deg); }
-}
-/* The two gripper fingers close and open once per cycle. */
-@keyframes arm-f1 {
-  0%, 40%, 72%, 100% { transform: translateY(0); }
-  48%, 62% { transform: translateY(0.9px); }
-}
-@keyframes arm-f2 {
-  0%, 40%, 72%, 100% { transform: translateY(0); }
-  48%, 62% { transform: translateY(-0.9px); }
-}
+@keyframes nav-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes nav-fade { from { opacity: 0; } }
+@keyframes nav-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes nav-wheel { to { transform: rotate(-360deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav-run .arm-a { animation: arm-a 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-  .nav-run .arm-f1 { animation: arm-f1 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-  .nav-run .arm-f2 { animation: arm-f2 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .nav-panel { animation: nav-open 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .nav-panel-in { animation: nav-fade 0.2s ease-out; }
+  .nav-panel .ln { stroke-dasharray: 1; animation: nav-draw 0.8s 0.08s cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .nav-panel .fd { animation: nav-fade 0.4s 0.6s both; }
+  .nav-card:hover .wheel { animation: nav-wheel 3s linear infinite; }
 }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */
