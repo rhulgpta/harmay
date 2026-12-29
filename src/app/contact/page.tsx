@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // The page sits on one flat grey with no rules between its parts.
-const GROUND = "var(--ground)";
+const GROUND = "#e5e5e5";
 
 const heading = "light text-[9vw] leading-[10vw] md:text-[3.2vw] md:leading-[3.7vw]";
 const lead = "thin text-[6.4vw] leading-[7.6vw] md:text-[min(2.6vw,40px)] md:leading-[min(3.1vw,48px)]";
@@ -22,9 +22,9 @@ export default async function ContactPage() {
   const roles = await getPublished("jobs");
   return (
     <div className="on-light relative flex min-h-screen flex-col text-black" style={{ background: GROUND }}>
-      <SiteHeader />
+      <SiteHeader variant="line" ground={GROUND} />
       <main className="flex flex-1 flex-col">
-        <section className="te-page flex flex-col items-center pt-[34vw] text-center md:pt-[5vw]">
+        <section className="te-page flex flex-col items-center pt-[34vw] text-center md:pt-[13vw]">
           <DialMark className="w-[42vw] text-[var(--te-blue)] md:w-[13vw]" />
           <h1 className={`${heading} mt-[9vw] md:mt-[3.4vw]`}>contact us.</h1>
         </section>
