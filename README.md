@@ -41,3 +41,4 @@ To make a password hash:
 ```bash
 node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(s.toString("hex")+":"+c.scryptSync(process.argv[1],s,32).toString("hex"))' 'your password'
 ```
+- The hero vehicle is `public/models/gypsy.wire`, made from a Sketchfab model by `scripts/gypsy-wire.py`. The model is CC BY 4.0, so keep the credit in the hero. The kit parts, their wording and positions are drafts in `src/lib/kit.ts`.
