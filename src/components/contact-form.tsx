@@ -5,12 +5,12 @@ import { EMAIL } from "@/lib/site";
 
 const interests = ["a pilot", "unmanned systems", "surveillance", "sensors", "research", "open roles", "something else"];
 
-// On desktop: white boxes with a hairline border and square corners. On phones: soft pale boxes with
+// On desktop: white boxes with a hairline border and square corners. On phones: white boxes with
 // rounded corners and no border (--radius-te is rounded on phones and zero on desktop).
 // The label sits in the box as grey text and shrinks to the top edge once the field is in use;
 // the border turns black while the field has focus.
 const box =
-  "relative block w-full rounded-[var(--radius-te)] border border-transparent bg-[#f5f5f5] text-black md:border-[#cccccc] md:bg-white focus-within:border-black focus-within:shadow-[inset_0_0_0_1px_#000]";
+  "relative block w-full rounded-[var(--radius-te)] border border-transparent bg-white text-black md:border-[#cccccc] md:bg-white focus-within:border-black focus-within:shadow-[inset_0_0_0_1px_#000]";
 const control =
   "peer light block w-full bg-transparent px-[4vw] pt-[5.4vw] pb-[1.6vw] text-[4.6vw] leading-[6vw] outline-none md:px-[1.5vw] md:pt-[1.75vw] md:pb-[0.45vw] md:text-[min(1.5vw,19px)] md:leading-[min(2vw,25px)]";
 const floating =

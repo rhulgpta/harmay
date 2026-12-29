@@ -20,7 +20,7 @@ export default async function ResearchPage() {
   return (
     <div className="on-light relative flex min-h-screen flex-col bg-white text-black">
       <SiteHeader />
-      <main className="te-page flex-1 pt-[34vw] pb-[20vw] md:pt-[13vw] md:pb-[8vw]">
+      <main className="te-page flex-1 pt-[34vw] pb-[20vw] md:pt-[5vw] md:pb-[8vw]">
         <h1 className="light uppercase text-[5.4vw] leading-[6.4vw] md:text-[min(2.45vw,40px)] md:leading-[min(3.1vw,51px)]">research</h1>
         {groups.map((g) => (
           <section key={g.id} id={g.id} className="scroll-mt-[6vw] pt-[14vw] md:pt-[5vw]">

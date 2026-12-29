@@ -2,143 +2,84 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { HARMAY_MARK } from "@/components/harmay-logo-paths";
 import { HarmayLogo } from "@/components/nav-icons";
-import { NavDrawing } from "@/components/nav-drawings";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { NAV } from "@/lib/nav";
 
 /**
- * A plain text bar. Each name opens a full-width black panel that holds the drawings.
- * `dark` is for pages that start black; elsewhere the bar is clear until a panel opens.
+ * At the top of a page the whole menu is laid out in columns, with nothing hidden.
+ * Once it scrolls away, a slim bar with the main names takes over.
  */
-export function SiteHeader({ dark = false }: { dark?: boolean }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const pinned = useRef(false); // opened by a click or key, so the same button closes it again
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const root = useRef<HTMLElement>(null);
-  const group = NAV.find((g) => g.id === open);
-
-  const close = () => {
-    clearTimeout(timer.current);
-    pinned.current = false;
-    setOpen(null);
-  };
+export function SiteHeader() {
+  const top = useRef<HTMLElement>(null);
+  const [slim, setSlim] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      if (root.current?.contains(document.activeElement)) document.getElementById(`nav-${open}`)?.focus();
-      close();
-    };
-    const onPress = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) close();
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("pointerdown", onPress);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("pointerdown", onPress);
-    };
-  }, [open]);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
+    const el = top.current;
+    if (!el) return;
+    // On phones this header is not displayed, and the slim bar is hidden with it.
+    const seen = new IntersectionObserver(([entry]) => setSlim(!entry.isIntersecting));
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
 
   return (
     <>
-      <header
-        ref={root}
-        onPointerEnter={() => clearTimeout(timer.current)}
-        onPointerLeave={(e) => {
-          if (e.pointerType === "mouse") timer.current = setTimeout(close, 180);
-        }}
-        onBlur={(e) => {
-          if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close();
-        }}
-        className={`desktop-only absolute inset-x-0 top-0 z-40 transition-colors duration-200 ${open ? "bg-black" : ""} ${open || dark ? "text-[#f1f2f2]" : "text-black"}`}
-      >
-        <div className="nav-grid te-page h-[var(--header-height)] items-center">
-          <Link href="/" aria-label="Harmay, home" onClick={close} className="w-[clamp(120px,11vw,168px)]">
+      <header ref={top} className="desktop-only relative overflow-hidden bg-[var(--ground)] text-[#1a1a1a]">
+        {/* The mark again, oversized and cropped by the edge of the bar. */}
+        <svg aria-hidden viewBox="28 162 98 54" className="nav-mark pointer-events-none absolute top-[-30%] left-[77vw] h-[190%] max-lg:hidden" fill="none" stroke="#c9c9c9" strokeWidth="1">
+          <path d={HARMAY_MARK} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <nav aria-label="main" className="nav-columns te-page relative">
+          <Link href="/" aria-label="Harmay, home" className="w-[clamp(104px,10vw,156px)] self-start">
             <HarmayLogo className="block h-auto w-full" />
           </Link>
-          <div className="flex items-center justify-between">
-            <nav aria-label="main" className="flex h-[var(--header-height)] items-stretch gap-[clamp(20px,2.8vw,44px)]">
-              {NAV.map((g) => (
-                <button
-                  key={g.id}
-                  id={`nav-${g.id}`}
-                  type="button"
-                  aria-expanded={open === g.id}
-                  aria-controls="nav-panel"
-                  onPointerEnter={(e) => {
-                    if (e.pointerType !== "mouse" || open === g.id) return;
-                    pinned.current = false;
-                    setOpen(g.id);
-                  }}
-                  onClick={() => {
-                    if (open === g.id && pinned.current) return close();
-                    pinned.current = true;
-                    setOpen(g.id);
-                  }}
-                  className={`nav-item light cursor-pointer transition-opacity duration-200 ${open && open !== g.id ? "opacity-50" : ""}`}
-                >
-                  {g.label}
-                </button>
-              ))}
-            </nav>
-            <Link href="/contact" onClick={close} className="nav-contact light">
-              Contact
-            </Link>
-          </div>
-        </div>
-
-        <div id="nav-panel" className="absolute inset-x-0 top-full">
-          {group && (
-            <div className="nav-panel border-b border-[#272727] bg-black text-[#f1f2f2]">
-              {/* A new key replays the drawing when moving from one name to the next. */}
-              <div key={group.id} className="nav-grid nav-panel-in te-page items-start pt-[clamp(20px,2.6vw,44px)] pb-[clamp(32px,3.6vw,60px)]">
-                <div>
-                  <p className="light max-w-[17ch] text-[clamp(18px,1.75vw,26px)] leading-[1.3]">{group.intro}</p>
-                  {group.links[0].drawing && (
-                    <Link href={group.href} onClick={close} className="te-link light mt-[1.4em] inline-block text-[clamp(14px,1.1vw,17px)] text-[var(--te-grey-500)]">
-                      View all
+          {NAV.map((g) => (
+            <div key={g.label}>
+              <Link href={g.href} className="nav-title te-link">
+                {g.label}
+              </Link>
+              <ul>
+                {g.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="nav-link">
+                      {l.label}
                     </Link>
-                  )}
-                </div>
-                {group.links[0].drawing ? (
-                  <ul className={`grid ${group.links.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-[clamp(20px,2.8vw,44px)]`}>
-                    {group.links.map((l) => (
-                      <li key={l.label}>
-                        <Link href={l.href} onClick={close} className="nav-card group flex h-full flex-col">
-                          {l.drawing && <NavDrawing name={l.drawing} className="h-[clamp(120px,13.6vw,220px)] w-full" />}
-                          <span className="light mt-[1em] text-[clamp(16px,1.4vw,21px)] leading-tight underline-offset-4 group-hover:underline">{l.label}</span>
-                          <span className="light mt-[0.4em] text-[clamp(13px,1vw,15px)] leading-snug text-[var(--te-grey-500)]">{l.note}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <ul className="flex flex-col items-start gap-[0.5em] text-[clamp(22px,2.45vw,36px)] leading-tight">
-                    {group.links.map((l) => (
-                      <li key={l.label}>
-                        <Link href={l.href} onClick={close} className="te-link nav-head">
-                          {l.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
-        </div>
+          ))}
+        </nav>
       </header>
-      <MobileHeader dark={dark} />
+
+      <div
+        inert={!slim}
+        className={`desktop-only fixed inset-x-0 top-0 z-40 bg-[var(--ground)] text-[#1a1a1a] transition-transform duration-300 ease-out motion-reduce:transition-none ${slim ? "" : "-translate-y-full"}`}
+      >
+        <nav aria-label="main, short" className="te-page grid h-[68px] grid-cols-[1fr_auto_1fr] items-center">
+          <Link href="/" aria-label="Harmay, home" className="w-[clamp(104px,10vw,140px)]">
+            <HarmayLogo className="block h-auto w-full" />
+          </Link>
+          <div className="flex gap-[clamp(22px,3.4vw,52px)]">
+            {NAV.map((g) => (
+              <Link key={g.label} href={g.href} className="nav-link">
+                {g.label}
+              </Link>
+            ))}
+          </div>
+          <Link href="/contact" className="light justify-self-end rounded-full bg-white px-[1.5em] py-[0.6em] text-[clamp(14px,1.15vw,17px)] transition-colors hover:bg-[#1a1a1a] hover:text-white">
+            Contact
+          </Link>
+        </nav>
+      </div>
+      <MobileHeader />
     </>
   );
 }
 
-function MobileHeader({ dark }: { dark: boolean }) {
+function MobileHeader() {
   const [menu, setMenu] = useState(false);
   // "top": resting at the top of the page. "shown": overlaid while scrolling up. "hidden": faded out while scrolling down.
   const [mode, setMode] = useState<"top" | "shown" | "hidden">("top");
@@ -156,12 +97,9 @@ function MobileHeader({ dark }: { dark: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Always transparent: the logo and dots float over whatever is underneath.
-  const tone = dark ? "text-[#e5e5e5]" : "text-black";
-
   return (
     <header
-      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 ${tone} ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 bg-[var(--ground)] text-[#1a1a1a] ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
       style={{ padding: "4.6vw 4.6vw 3.4vw" }}
     >
       <div className="flex items-start justify-between">
@@ -186,11 +124,11 @@ function MobileHeader({ dark }: { dark: boolean }) {
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="w-full !max-w-none overflow-y-auto border-none bg-[#0f0e12] text-[#f5f5f5] !opacity-100 shadow-none ![translate:none] !transition-none data-[side=right]:w-full"
+          className="w-full !max-w-none overflow-y-auto border-none bg-[var(--ground)] text-[#1a1a1a] !opacity-100 shadow-none ![translate:none] !transition-none data-[side=right]:w-full"
         >
           <SheetTitle className="sr-only">menu</SheetTitle>
           {/* A large, thin X in the same spot as the three dots that opened the menu. */}
-          <SheetClose aria-label="close menu" className="absolute top-[3vw] right-[2.4vw] z-10 flex size-[12vw] cursor-pointer items-center justify-center text-white">
+          <SheetClose aria-label="close menu" className="absolute top-[3vw] right-[2.4vw] z-10 flex size-[12vw] cursor-pointer items-center justify-center">
             <svg aria-hidden viewBox="0 0 24 24" className="size-[8vw]" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round">
               <path d="M1.5 1.5 L22.5 22.5 M22.5 1.5 L1.5 22.5" />
             </svg>
@@ -200,13 +138,13 @@ function MobileHeader({ dark }: { dark: boolean }) {
             <div>
             <ul>
               {NAV.map((g) => (
-                <li key={g.label} className="border-t border-[#272727]" style={{ paddingTop: "3vw", paddingBottom: "4vw" }}>
+                <li key={g.label} className="border-t border-[#d4d4d4]" style={{ paddingTop: "3vw", paddingBottom: "4vw" }}>
                   <Link href={g.href} onClick={() => setMenu(false)} className="nav-head block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
                     {g.label}
                   </Link>
                   <div className="flex flex-wrap" style={{ gap: "1vw 4vw", marginTop: "1.5vw" }}>
                     {g.links.map((l) => (
-                      <Link key={l.label} href={l.href} onClick={() => setMenu(false)} className="light text-[#a1a7af]" style={{ fontSize: "4vw" }}>
+                      <Link key={l.label} href={l.href} onClick={() => setMenu(false)} className="light text-[#5f5f5f]" style={{ fontSize: "4vw" }}>
                         {l.label}
                       </Link>
                     ))}
@@ -217,12 +155,12 @@ function MobileHeader({ dark }: { dark: boolean }) {
             <Link
               href="/contact"
               onClick={() => setMenu(false)}
-              className="light mt-[6vw] flex h-[14vw] w-full items-center justify-center rounded-[2vw] bg-[#f1f2f2] text-[5.4vw] text-[#0f0e12]"
+              className="light mt-[6vw] flex h-[14vw] w-full items-center justify-center rounded-[2vw] bg-white text-[5.4vw]"
             >
               Contact
             </Link>
             </div>
-            <HarmayLogo className="mx-auto mt-[10vw] w-[40vw] text-[#b2b2b2]" />
+            <HarmayLogo className="mx-auto mt-[10vw] w-[40vw] text-[#1a1a1a]" />
           </nav>
         </SheetContent>
       </Sheet>

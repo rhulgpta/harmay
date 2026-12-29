@@ -152,6 +152,7 @@
   --te-yellow: #fab413;
   --tile-bg: #f5f5f5;
   --rule: #e5e5e5;
+  --ground: #f1f1f1; /* nav bar, hero and other grey pages */
 
   --margin: calc(0.0459184 * var(--cw));
   --gutter: calc(0.0102041 * var(--cw));
@@ -175,7 +176,6 @@
   --space-lg: calc(0.0459184 * var(--cw));
   --space-xl: calc(0.0918367 * var(--cw));
 
-  --header-height: calc(0.183673 * var(--cw));
   --footer-height: calc(0.0663265 * var(--cw));
   --radius-te: calc(0.0255102 * var(--cw));
 }
@@ -198,7 +198,6 @@
     --space-md: calc(0.0153061 * var(--cw));
     --space-lg: calc(0.0229592 * var(--cw));
     --space-xl: calc(0.0459184 * var(--cw));
-    --header-height: clamp(64px, 5.6vw, 88px);
     --radius-te: 0;
   }
 }
@@ -263,33 +262,31 @@ body {
   .mobile-only { display: none; }
 }
 
-/* Nav bar and its panel share these columns, so the drawings line up under the names. */
-.nav-grid {
+/* The full menu at the top of each page: logo, one column per group, and room for the outlined mark. */
+.nav-columns {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) 3fr;
-  column-gap: clamp(20px, 2.8vw, 44px);
+  grid-template-columns: 1.25fr repeat(4, 1fr) 0.9fr;
+  column-gap: clamp(12px, 1.6vw, 28px);
+  padding-top: clamp(22px, 2.2vw, 36px);
+  padding-bottom: clamp(24px, 2.6vw, 42px);
 }
-.nav-item,
-.nav-contact { font-size: clamp(15px, 1.25vw, 19px); }
-.nav-contact {
-  border: 1px solid currentColor;
-  border-radius: 6px;
-  padding: 0.4em 1em 0.45em;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+/* Fades out before the bottom edge, so its lines do not stop dead where the bar meets a grey page. */
+.nav-mark { mask-image: linear-gradient(#000 25%, transparent 66%); }
+.nav-title {
+  display: block;
+  margin-bottom: 0.5em;
+  font-size: clamp(10px, 0.8vw, 12px);
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #666;
 }
-.nav-contact:hover { background: var(--te-orange); border-color: var(--te-orange); color: #000; }
-
-@keyframes nav-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-@keyframes nav-fade { from { opacity: 0; } }
-@keyframes nav-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes nav-wheel { to { transform: rotate(-360deg); } }
-@media (prefers-reduced-motion: no-preference) {
-  .nav-panel { animation: nav-open 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .nav-panel-in { animation: nav-fade 0.2s ease-out; }
-  .nav-panel .ln { stroke-dasharray: 1; animation: nav-draw 0.8s 0.08s cubic-bezier(0.4, 0, 0.2, 1) both; }
-  .nav-panel .fd { animation: nav-fade 0.4s 0.6s both; }
-  .nav-card:hover .wheel { animation: nav-wheel 3s linear infinite; }
+.nav-link {
+  font-size: clamp(14px, 1.25vw, 19px);
+  line-height: 1.4;
+  transition: color 0.15s;
 }
+.nav-link:hover { color: #c43c0b; }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */
 .backer {

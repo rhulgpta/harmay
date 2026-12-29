@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <div className="relative min-h-screen bg-white text-black">
       <SiteHeader />
-      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[12vw] md:pb-[8vw]">
+      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[5vw] md:pb-[8vw]">
         <h1 className="fs-40 thin">privacy</h1>
         <div className="fs-20 light mt-[6vw] max-w-[88vw] text-[#272727] md:mt-[2.4vw] md:max-w-[46vw]">
           <p>
@@ -36,17 +36,6 @@ export default function PrivacyPage() {
             </a>
           </p>
           <CookieSettingsLink />
-          <p className="mt-[8vw] text-[#767676] md:mt-[3vw]">
-            the vehicle drawing in the menu is based on{" "}
-            <a href="https://sketchfab.com/3d-models/suzuki-gypsy-90c46d6c3f6344d782191663b67f7a92" className="underline underline-offset-4">
-              Suzuki Gypsy
-            </a>{" "}
-            by Nieve5677, used and adapted under{" "}
-            <a href="https://creativecommons.org/licenses/by/4.0/" className="underline underline-offset-4">
-              CC BY 4.0
-            </a>
-            .
-          </p>
         </div>
       </main>
       <SiteFooter />
