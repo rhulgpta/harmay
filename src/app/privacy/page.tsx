@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <div className="relative min-h-screen bg-white text-black">
       <SiteHeader rule />
-      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[8.6vw] md:pb-[8vw]">
+      <main className="te-page min-h-[80vh] pt-[30vw] pb-[16vw] md:pt-[max(8.6vw,92px)] md:pb-[8vw]">
         <h1 className="fs-40 thin">privacy</h1>
         <div className="fs-20 light mt-[6vw] max-w-[88vw] text-[#272727] md:mt-[2.4vw] md:max-w-[46vw]">
           <p>

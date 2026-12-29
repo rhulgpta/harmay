@@ -6,16 +6,19 @@ import { HarmayLogo } from "@/components/nav-icons";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { NAV, type NavItem } from "@/lib/nav";
 
-/** `dark` is for black pages; `rule` draws a hairline under the bar on plain white ones. */
+/**
+ * `dark` is for black pages; `rule` draws a hairline under the bar on plain white ones.
+ * The bar shows only names. Each group's links appear below its name, all together, on hover or keyboard focus.
+ */
 export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rule?: boolean }) {
   return (
     <>
       <header
-        className={`desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
+        className={`nav-bar desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
         style={{ height: "var(--header-height)" }}
       >
-        <nav aria-label="main" className="nav-head te-page flex h-full items-center justify-between">
-          <Link href="/" aria-label="harmay industries, home" className="w-[9.4vw] flex-none">
+        <nav aria-label="main" className="nav-head te-page relative grid h-full grid-cols-12 items-center">
+          <Link href="/" aria-label="harmay industries, home" className="col-span-2 w-[max(8.4vw,84px)]">
             <HarmayLogo className="block h-auto w-full" />
           </Link>
           {NAV.map((g) => (
@@ -28,21 +31,17 @@ export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rul
   );
 }
 
-/** One group, laid out sideways: icon box, name, then its links stacked beside the name. */
 function NavGroup({ group: g }: { group: NavItem }) {
-  const name = "text-[1.7vw] leading-[2.2vw]";
   return (
-    <div className="flex flex-none items-center gap-[0.7vw]">
-      {/* Placeholder for the new icon. */}
-      <span aria-hidden className="block size-[2.2vw] flex-none border border-current" />
+    <div className="col-span-2 flex h-full items-center text-[max(1.4vw,15px)]">
       {g.href ? (
-        <Link href={g.href} className={`te-link ${name}`}>
+        <Link href={g.href} className="te-link">
           {g.label}
         </Link>
       ) : (
-        <span className={name}>{g.label}</span>
+        <span>{g.label}</span>
       )}
-      <ul className="text-[0.86vw] leading-[1.1vw] whitespace-nowrap">
+      <ul className="nav-links absolute top-full text-[max(0.9vw,11px)] leading-[1.5] whitespace-nowrap">
         {g.links.map((l) => (
           <li key={l.label}>
             {l.href ? (
@@ -52,8 +51,7 @@ function NavGroup({ group: g }: { group: NavItem }) {
             ) : (
               <span className="opacity-60">{l.label}</span>
             )}
-            {/* A lone product has room for its description on the second line. */}
-            {l.note && <span className={`opacity-60 ${g.links.length === 1 ? "block" : ""}`}> {l.note}</span>}
+            {l.note && <span className="opacity-60 max-lg:hidden"> {l.note}</span>}
           </li>
         ))}
       </ul>

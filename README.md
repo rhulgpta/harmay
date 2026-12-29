@@ -8,7 +8,7 @@ Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics fo
 - `src/components/backed-by.tsx`: add partner logos, or remove the section.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
 - `/land`, `/software`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
-- The nav list is in `src/lib/nav.ts`. The boxes are placeholders for icons, and the product names (sarathi, ratha, sutra) are working names.
+- The nav list is in `src/lib/nav.ts`. The product names (sarathi, ratha, sutra) are working names.
 
 ## Stack
 
