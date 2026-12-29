@@ -1,0 +1,314 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/*
+  Everything is sized relative to the viewport width against a 980px design
+  grid: 12 columns, 45px outer margin, 10px gutter. On desktop, text sizes stop
+  growing at the style guide's sizes (13, 19, 26 and 40px), except the contact
+  page headings (contact us, work with us), which scale at 3.2vw.
+*/
+:root {
+  --cw: 100vw;
+  --te-white: #f5f5f5;
+  --te-black: #0f0e12;
+  --te-grey-100: #e5e5e5;
+  --te-grey-200: #cccccc;
+  --te-grey-300: #b2b2b2;
+  --te-grey-500: #a1a7af;
+  --te-grey-600: #767676;
+  --te-grey-900: #4d4d4d;
+  --te-grey-1000: #272727;
+  --te-orange: #f05a24;
+  --te-green: #006837;
+  --te-blue: #0071bb;
+  --te-yellow: #fab413;
+  --tile-bg: #f5f5f5;
+  --rule: #e5e5e5;
+
+  --margin: calc(0.0459184 * var(--cw));
+  --gutter: calc(0.0102041 * var(--cw));
+  --col: calc(0.0663265 * var(--cw));
+
+  --fs-10: calc(0.0183673 * var(--cw));
+  --fs-15: calc(0.0265306 * var(--cw));
+  --fs-20: calc(0.0367347 * var(--cw));
+  --fs-25: calc(0.0469388 * var(--cw));
+  --fs-30: calc(0.055102 * var(--cw));
+  --fs-40: calc(0.0734694 * var(--cw));
+  --lh-10: calc(0.0204082 * var(--cw));
+  --lh-15: calc(0.0306122 * var(--cw));
+  --lh-20: calc(0.0408163 * var(--cw));
+  --lh-30: calc(0.0612245 * var(--cw));
+  --lh-40: calc(0.0816327 * var(--cw));
+
+  --space-xs: calc(0.0102041 * var(--cw));
+  --space-sm: calc(0.0204082 * var(--cw));
+  --space-md: calc(0.0306122 * var(--cw));
+  --space-lg: calc(0.0459184 * var(--cw));
+  --space-xl: calc(0.0918367 * var(--cw));
+
+  --header-height: calc(0.183673 * var(--cw));
+  --footer-height: calc(0.0663265 * var(--cw));
+  --radius-te: calc(0.0255102 * var(--cw));
+}
+
+@media (width >= 768px) {
+  :root {
+    --fs-10: min(calc(0.00918367 * var(--cw)), 13px);
+    --fs-15: min(calc(0.0132653 * var(--cw)), 19px);
+    --fs-20: min(calc(0.0183673 * var(--cw)), 26px);
+    --fs-25: min(calc(0.0234694 * var(--cw)), 26px);
+    --fs-30: min(calc(0.027551 * var(--cw)), 40px);
+    --fs-40: min(calc(0.0367347 * var(--cw)), 40px);
+    --lh-10: min(calc(0.0102041 * var(--cw)), 14px);
+    --lh-15: min(calc(0.0153061 * var(--cw)), 22px);
+    --lh-20: min(calc(0.0204082 * var(--cw)), 29px);
+    --lh-30: min(calc(0.0306122 * var(--cw)), 44px);
+    --lh-40: min(calc(0.0408163 * var(--cw)), 44px);
+    --space-xs: calc(0.00510204 * var(--cw));
+    --space-sm: calc(0.0102041 * var(--cw));
+    --space-md: calc(0.0153061 * var(--cw));
+    --space-lg: calc(0.0229592 * var(--cw));
+    --space-xl: calc(0.0459184 * var(--cw));
+    --header-height: calc(0.0816327 * var(--cw));
+    --radius-te: 0;
+  }
+}
+
+html,
+body {
+  font-weight: 300;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--te-orange);
+  color: #fff;
+}
+
+.fs-10 { font-size: var(--fs-10); line-height: var(--lh-10); }
+.fs-15 { font-size: var(--fs-15); line-height: var(--lh-15); }
+.fs-20 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.fs-25 { font-size: var(--fs-25); line-height: var(--lh-30); }
+.fs-30 { font-size: var(--fs-30); line-height: var(--lh-30); }
+.fs-40 { font-size: var(--fs-40); line-height: var(--lh-40); }
+.thin { font-weight: 100; }
+.light { font-weight: 300; }
+/* Page names in the nav and footer: a touch heavier than the hairline weight. */
+.nav-head { font-weight: 200; }
+
+.te-page {
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+
+.te-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: calc(0.0102041 * var(--cw));
+  text-transform: uppercase;
+  transition: background-color 0.15s, color 0.15s;
+}
+.te-btn-outline:hover {
+  background: #f1f2f2;
+  color: #000;
+}
+/* On white pages the outline button inverts to solid black instead. */
+.on-light .te-btn-outline:hover {
+  background: #000;
+  color: #fff;
+}
+
+.te-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.desktop-only { display: none; }
+.mobile-only { display: block; }
+@media (width >= 768px) {
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+}
+
+/* The console button at the right end of the nav bar: compact, with slightly rounded corners. */
+.nav-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.7vw;
+  padding: 0 0.85vw;
+  border: 1px solid currentColor;
+  border-radius: 0.6vw;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav-tile-fill { background: #000; border-color: #000; color: #fff; }
+.nav-tile-fill:hover { background: transparent; color: #000; }
+.nav-tile-line:hover { background: #000; border-color: #000; color: #fff; }
+.nav-tile-outline:hover { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
+.nav-tile-solid { background: #f1f2f2; border-color: #f1f2f2; color: #000; }
+.nav-tile-solid:hover { background: transparent; color: #f1f2f2; }
+
+/* Nav icons touch the edges of their boxes; let strokes on those edges draw in full instead of being cut in half. */
+header svg { overflow: visible; }
+
+/* Robot arm in the nav: rests at 45 degrees, its highest point, and dips down and back in a slow,
+   eased cycle while .nav-run is set, so nothing rises above the heading. */
+.arm-a { transform: rotate(-45deg); }
+@keyframes arm-a {
+  0%, 100% { transform: rotate(-45deg); }
+  45%, 58% { transform: rotate(-80deg); }
+}
+/* The two gripper fingers close and open once per cycle. */
+@keyframes arm-f1 {
+  0%, 40%, 72%, 100% { transform: translateY(0); }
+  48%, 62% { transform: translateY(0.9px); }
+}
+@keyframes arm-f2 {
+  0%, 40%, 72%, 100% { transform: translateY(0); }
+  48%, 62% { transform: translateY(-0.9px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-run .arm-a { animation: arm-a 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .nav-run .arm-f1 { animation: arm-f1 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .nav-run .arm-f2 { animation: arm-f2 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+}
+
+/* Partner logos: sized by a per-logo height, larger on phones. */
+.backer {
+  height: calc(var(--h) * 2.3);
+}
+@media (width >= 768px) {
+  .backer { height: var(--h); }
+}
