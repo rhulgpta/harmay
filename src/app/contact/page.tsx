@@ -12,7 +12,6 @@ export const metadata: Metadata = {
 };
 
 // The page sits on one flat grey with no rules between its parts.
-const GROUND = "#e5e5e5";
 
 const heading = "light text-[9vw] leading-[10vw] md:text-[3.2vw] md:leading-[3.7vw]";
 const lead = "thin text-[6.4vw] leading-[7.6vw] md:text-[min(2.6vw,40px)] md:leading-[min(3.1vw,48px)]";
@@ -21,7 +20,7 @@ const blue = "text-[var(--te-blue)] te-link";
 export default async function ContactPage() {
   const roles = await getPublished("jobs");
   return (
-    <div className="on-light relative flex min-h-screen flex-col text-black" style={{ background: GROUND }}>
+    <div className="on-light relative flex min-h-screen flex-col bg-[var(--ground)] text-black">
       <SiteHeader />
       <main className="flex flex-1 flex-col">
         <section className="te-page flex flex-col items-center pt-[34vw] text-center md:pt-[max(9.6vw,92px)]">
@@ -72,7 +71,7 @@ export default async function ContactPage() {
                 <li key={role.id}>
                   <h3 className={lead}>{role.title}</h3>
                   {(role.location || role.kind) && (
-                    <p className="light mt-[1.6vw] text-[3.4vw] uppercase text-[#767676] md:mt-[0.5vw] md:text-[min(0.95vw,19px)]">
+                    <p className="light mt-[1.6vw] text-[3.4vw] uppercase text-[#5f5f5f] md:mt-[0.5vw] md:text-[min(0.95vw,19px)]">
                       {[role.location, role.kind].filter(Boolean).join(" · ")}
                     </p>
                   )}
@@ -93,7 +92,7 @@ export default async function ContactPage() {
           )}
         </section>
       </main>
-      <SiteFooter ground={GROUND} />
+      <SiteFooter />
     </div>
   );
 }

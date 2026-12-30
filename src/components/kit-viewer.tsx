@@ -13,7 +13,7 @@ const FRAG = `
 precision mediump float; uniform vec4 color; uniform float sweep, near; varying float vz; varying float vy;
 void main() { if (vz < sweep) discard; float a = color.a * clamp(1.25 - (vy - near) / 620.0, 0.35, 1.0); gl_FragColor = vec4(color.rgb * a, a); }`;
 
-const WHITE: V3 = [0.945, 0.949, 0.949];
+const INK: V3 = [0.06, 0.055, 0.07];
 const ORANGE: V3 = [0.941, 0.353, 0.141];
 const CENTRE: V3 = [0, 98, 0];
 const DIST = 900;
@@ -198,10 +198,10 @@ export function KitViewer() {
         gl.bindBuffer(gl.ARRAY_BUFFER, vLines);
         gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, true, 0, 0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, iLines);
-        paint(WHITE, 0.72 * dim);
+        paint(INK, 0.85 * dim);
         gl.drawElements(gl.LINES, wire.lineIx.length, gl.UNSIGNED_SHORT, 0);
         gl.depthFunc(gl.GREATER);
-        paint(WHITE, 0.13 * dim);
+        paint(INK, 0.13 * dim);
         gl.drawElements(gl.LINES, wire.lineIx.length, gl.UNSIGNED_SHORT, 0);
 
         // The kit, always visible through the body. Each part drops into place once the vehicle is drawn.
@@ -215,7 +215,7 @@ export function KitViewer() {
           gl.uniform3f(u.move, 0, lift, 0);
           gl.bindBuffer(gl.ARRAY_BUFFER, faces);
           gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-          paint(ORANGE, k * (on === i ? 0.3 : 0.07));
+          paint(ORANGE, k * (on === i ? 0.45 : 0.1));
           gl.drawArrays(gl.TRIANGLES, 0, nf);
           gl.bindBuffer(gl.ARRAY_BUFFER, edges);
           gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
@@ -245,7 +245,7 @@ export function KitViewer() {
               b.style.opacity = String(s.k * (on === null || on === s.i ? 1 : 0.45));
             }
             drawn[s.i].setAttribute("points", `${x - side * 6},${p.y} ${x - side * 34},${p.y} ${s.x},${s.y}`);
-            drawn[s.i].style.opacity = String(s.k * (on === s.i ? 1 : on === null ? 0.5 : 0.15));
+            drawn[s.i].style.opacity = String(s.k * (on === s.i ? 1 : on === null ? 0.7 : 0.2));
           }
         }
       };
@@ -302,14 +302,14 @@ export function KitViewer() {
               onPointerLeave={() => setHover(null)}
               onFocus={(e) => e.currentTarget.matches(":focus-visible") && setHover(i)}
               onBlur={() => setHover(null)}
-              className={`cursor-pointer py-[1vw] whitespace-nowrap md:absolute md:top-0 md:left-0 md:py-[3px] ${active === i ? "text-[var(--te-orange)]" : "text-[#f1f2f2]"}`}
+              className={`cursor-pointer py-[1vw] whitespace-nowrap md:absolute md:top-0 md:left-0 md:py-[3px] ${active === null || active === i ? "" : "max-md:text-[#767676]"}`}
             >
               {p.name}
             </button>
           </li>
         ))}
       </ul>
-      <p aria-live="polite" className="light mx-auto flex h-[13vw] max-w-[86vw] items-center justify-center text-[3.6vw] leading-[4.8vw] text-[#a1a7af] md:h-[44px] md:text-[clamp(13px,1.1vw,16px)] md:leading-[1.4]">
+      <p aria-live="polite" className="light mx-auto flex h-[13vw] max-w-[86vw] items-center justify-center text-[3.6vw] leading-[4.8vw] text-[#4d4d4d] md:h-[44px] md:text-[clamp(13px,1.1vw,16px)] md:leading-[1.4]">
         {active === null ? "" : PARTS[active].text}
       </p>
     </div>

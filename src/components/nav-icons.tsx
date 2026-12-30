@@ -22,7 +22,7 @@ export function DialMark({ className }: { className?: string }) {
     return [50 + Math.cos(a) * 34.5, 50 + Math.sin(a) * 34.5];
   });
   return (
-    <svg viewBox="0 0 100 100" className={className} role="img" aria-label="telephone dial">
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
       <mask id={mask}>
         <rect width="100" height="100" fill="#fff" />
         {holes.map(([x, y], i) => (

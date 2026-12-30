@@ -13,14 +13,12 @@ const links = [
   { label: "contact", href: "/contact" },
 ];
 
-export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: string }) {
-  // `ground` paints the desktop footer in the page's own colour, with no rule above it.
-  const tone = dark ? "border-[#272727] bg-[#0f0e12] text-[#e5e5e5]" : ground ? "border-transparent text-black" : "border-[var(--rule)] bg-white text-black";
+export function SiteFooter() {
   return (
     <>
       <footer
-        className={`desktop-only whitespace-nowrap border-t ${tone}`}
-        style={{ height: "var(--footer-height)", padding: "0 var(--space-xl)", background: dark ? undefined : ground }}
+        className="desktop-only whitespace-nowrap border-t border-[var(--rule)] text-black"
+        style={{ height: "var(--footer-height)", padding: "0 var(--space-xl)" }}
       >
         <div className="grid h-full grid-cols-12 items-center">
           <div className="col-span-3" />
@@ -37,17 +35,17 @@ export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: 
         </div>
       </footer>
 
-      <footer className="mobile-only bg-[#0f0e12] text-[#f5f5f5]" style={{ padding: "var(--space-xl) var(--margin)" }}>
+      <footer className="mobile-only border-t border-[var(--rule)] text-black" style={{ padding: "var(--space-xl) var(--margin)" }}>
         <Link
           href="/contact"
-          className="fs-20 light block w-full bg-[#b2b2b2] text-center text-[#0f0e12]"
+          className="fs-20 light block w-full bg-[#0f0e12] text-center text-[#f5f5f5]"
           style={{ padding: "var(--space-sm) 0", marginBottom: "var(--space-lg)" }}
         >
           contact us
         </Link>
         <ul>
           {links.map((l) => (
-            <li key={l.label} className="border-t-[0.3vw] border-[#272727] last:border-b-[0.3vw]">
+            <li key={l.label} className="border-t border-[var(--rule)] last:border-b">
               <Link href={l.href} className="flex items-center justify-between" style={{ height: "10.7vw" }}>
                 <span className="fs-20 light">{l.label}</span>
                 <ChevronRight className="size-[4vw]" strokeWidth={1} />
@@ -56,9 +54,9 @@ export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: 
           ))}
         </ul>
         <div className="flex justify-center" style={{ margin: "var(--space-xl) 0" }}>
-          <HarmayLogo className="w-[40vw] text-[#b2b2b2]" />
+          <HarmayLogo className="w-[40vw]" />
         </div>
-        <div className="grid grid-cols-3 items-start text-[#a1a7af]">
+        <div className="grid grid-cols-3 items-start text-[#5f5f5f]">
           <div className="fs-15 light">
             <p>copyright ©</p>
             <p>harmay industries pvt. ltd.</p>

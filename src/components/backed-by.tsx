@@ -3,7 +3,7 @@ const SLOTS = 6;
 
 export function BackedBy() {
   return (
-    <section aria-labelledby="backed-by" className="te-page bg-[#e5e5e5] py-[16vw] md:py-[6.5vw]">
+    <section aria-labelledby="backed-by" className="te-page border-t border-[var(--rule)] py-[16vw] md:py-[6.5vw]">
       <h2 id="backed-by" className="light text-center text-[5.4vw] leading-[6.4vw] md:text-[min(2.45vw,40px)] md:leading-[min(3.1vw,51px)]">
         backed by
       </h2>

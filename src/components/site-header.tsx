@@ -4,53 +4,93 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DialMark, HarmayLogo } from "@/components/nav-icons";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { NAV } from "@/lib/nav";
+import { NAV, type SubItem } from "@/lib/nav";
 
 /**
- * `dark` is for black pages; `rule` draws a hairline under the bar on plain white ones.
- * Titles stand on the page grid. At 1.84vw and weight 200, Inter has the letter height and
- * stroke thickness of teenage.engineering's nav titles.
+ * Logo on the left, titles and the contact button together on the right.
+ * Pointing at a title fades the others and shows its items below it, on the page's own grey.
  */
-export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rule?: boolean }) {
+export function SiteHeader() {
+  const [open, setOpen] = useState<number | null>(null);
+
   return (
     <>
       <header
-        className={`desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
+        onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(null)}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
+        className="desktop-only absolute inset-x-0 top-0 z-40 text-black"
         style={{ height: "var(--header-height)" }}
       >
-        <nav aria-label="main" className="nav-head te-page grid h-full grid-cols-12 items-center text-[1.84vw] leading-none">
-          <Link href="/" aria-label="harmay industries, home" className="col-span-4 w-[9.93vw]">
+        <nav aria-label="main" className="nav-head te-page relative z-10 flex h-full items-center text-[max(1.6vw,14px)] leading-none">
+          <Link href="/" aria-label="harmay industries, home" onPointerEnter={() => setOpen(null)} className="mr-auto w-[max(9.93vw,96px)]">
             <HarmayLogo className="block h-auto w-full" />
           </Link>
-          {NAV.map((g) => (
-            <Link key={g.label} href={g.href} className="te-link col-span-2 justify-self-start">
-              {g.label}
-            </Link>
+          {NAV.map((g, i) => (
+            <div
+              key={g.label}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)}
+              onFocus={(e) => e.target.matches(":focus-visible") && setOpen(i)}
+              className="relative flex h-full items-center pr-[3.4vw]"
+            >
+              <Link
+                href={g.href}
+                // With no hover on touch screens, the first tap shows the items and the second follows the link.
+                onClick={(e) => {
+                  const touch = (e.nativeEvent as PointerEvent).pointerType === "touch";
+                  if (touch && open !== i) {
+                    e.preventDefault();
+                    setOpen(i);
+                  }
+                }}
+                className={`transition-opacity duration-150 ${open === null || open === i ? "" : "opacity-35"}`}
+              >
+                {g.label}
+              </Link>
+              <ul
+                className={`absolute top-[82%] left-0 text-[max(0.95vw,11px)] leading-[1.55] whitespace-nowrap transition-opacity duration-150 ${open === i ? "opacity-100" : "invisible opacity-0"}`}
+              >
+                {g.items.map((s) => (
+                  <li key={s.label}>
+                    <Item item={s} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
           <Link
             href="/contact"
-            className={`contact-button light col-span-2 flex h-[3.3vw] items-center gap-[0.8vw] justify-self-end pr-[1.3vw] pl-[0.65vw] text-[1.45vw] whitespace-nowrap ${dark ? "bg-[#f1f2f2] text-black" : "bg-[#0f0e12] text-[#f5f5f5]"}`}
+            onPointerEnter={() => setOpen(null)}
+            className="light flex h-[max(2.9vw,28px)] items-center gap-[0.7vw] bg-[#0f0e12] pr-[1.1vw] pl-[0.6vw] text-[max(1.3vw,12px)] whitespace-nowrap text-[#f5f5f5]"
           >
-            <ButtonDial className="size-[2vw]" />
+            <DialMark className="size-[max(1.75vw,17px)] flex-none" />
             contact us
           </Link>
         </nav>
+        {/* The bar's own ground, a little taller while items show, so nothing on the page runs behind them. */}
+        <div aria-hidden className={`absolute inset-x-0 top-0 bg-[var(--ground)] ${open === null ? "h-full" : "h-[max(8.9vw,92px)]"}`} />
       </header>
-      <MobileHeader dark={dark} />
+      <MobileHeader />
     </>
   );
 }
 
-/** The dial from the contact page. It turns like a dialled number when its button is hovered. */
-function ButtonDial({ className }: { className: string }) {
-  return (
-    <span aria-hidden className={`contact-dial block flex-none ${className}`}>
-      <DialMark className="block h-full w-full" />
+function Item({ item: s, onClick }: { item: SubItem; onClick?: () => void }) {
+  const note = s.note && <span className="text-[#5f5f5f]"> {s.note}</span>;
+  return s.href ? (
+    <Link href={s.href} onClick={onClick} className="group/item block">
+      <span className="underline-offset-[0.2em] group-hover/item:underline">{s.label}</span>
+      {note}
+    </Link>
+  ) : (
+    <span>
+      {s.label}
+      {note}
     </span>
   );
 }
 
-function MobileHeader({ dark }: { dark: boolean }) {
+function MobileHeader() {
   const [menu, setMenu] = useState(false);
   // "top": resting at the top of the page. "shown": overlaid while scrolling up. "hidden": faded out while scrolling down.
   const [mode, setMode] = useState<"top" | "shown" | "hidden">("top");
@@ -69,11 +109,9 @@ function MobileHeader({ dark }: { dark: boolean }) {
   }, []);
 
   // Always transparent: the logo and dots float over whatever is underneath.
-  const tone = dark ? "text-[#e5e5e5]" : "text-black";
-
   return (
     <header
-      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 ${tone} ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 text-black ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
       style={{ padding: "4.6vw 4.6vw 3.4vw" }}
     >
       <div className="flex items-start justify-between">
@@ -98,11 +136,11 @@ function MobileHeader({ dark }: { dark: boolean }) {
         <SheetContent
           side="right"
           showCloseButton={false}
-          className="w-full !max-w-none overflow-y-auto border-none bg-[#0f0e12] text-[#f5f5f5] !opacity-100 shadow-none ![translate:none] !transition-none data-[side=right]:w-full"
+          className="w-full !max-w-none overflow-y-auto border-none bg-[var(--ground)] text-black !opacity-100 shadow-none ![translate:none] !transition-none data-[side=right]:w-full"
         >
           <SheetTitle className="sr-only">menu</SheetTitle>
           {/* A large, thin X in the same spot as the three dots that opened the menu. */}
-          <SheetClose aria-label="close menu" className="absolute top-[3vw] right-[2.4vw] z-10 flex size-[12vw] cursor-pointer items-center justify-center text-white">
+          <SheetClose aria-label="close menu" className="absolute top-[3vw] right-[2.4vw] z-10 flex size-[12vw] cursor-pointer items-center justify-center">
             <svg aria-hidden viewBox="0 0 24 24" className="size-[8vw]" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round">
               <path d="M1.5 1.5 L22.5 22.5 M22.5 1.5 L1.5 22.5" />
             </svg>
@@ -111,24 +149,31 @@ function MobileHeader({ dark }: { dark: boolean }) {
             {/* The list sits at the top, the logo at the bottom. */}
             <ul>
               {NAV.map((g) => (
-                <li key={g.label} className="border-t border-[#272727]">
-                  <Link href={g.href} onClick={() => setMenu(false)} className="block py-[4.5vw] text-[9vw] leading-[1.2]">
+                <li key={g.label} className="border-t border-[var(--rule)] pt-[3.4vw] pb-[4.4vw]">
+                  <Link href={g.href} onClick={() => setMenu(false)} className="block text-[9vw] leading-[1.2]">
                     {g.label}
                   </Link>
+                  <ul className="mt-[1.4vw] text-[4vw] leading-[1.7]">
+                    {g.items.map((s) => (
+                      <li key={s.label}>
+                        <Item item={s} onClick={() => setMenu(false)} />
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
-              <li className="border-t border-[#272727] pt-[6vw]">
+              <li className="border-t border-[var(--rule)] pt-[6vw]">
                 <Link
                   href="/contact"
                   onClick={() => setMenu(false)}
-                  className="light flex h-[16vw] items-center gap-[3.4vw] bg-[#f1f2f2] px-[3.4vw] text-[6.4vw] text-black"
+                  className="light flex h-[16vw] items-center gap-[3.4vw] bg-[#0f0e12] px-[3.4vw] text-[6.4vw] text-[#f5f5f5]"
                 >
-                  <ButtonDial className="size-[9.4vw]" />
+                  <DialMark className="size-[9.4vw] flex-none" />
                   contact us
                 </Link>
               </li>
             </ul>
-            <HarmayLogo className="mx-auto mt-[10vw] w-[40vw] text-[#b2b2b2]" />
+            <HarmayLogo className="mx-auto mt-[10vw] w-[40vw]" />
           </nav>
         </SheetContent>
       </Sheet>

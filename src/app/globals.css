@@ -151,7 +151,9 @@
   --te-blue: #0071bb;
   --te-yellow: #fab413;
   --tile-bg: #f5f5f5;
-  --rule: #e5e5e5;
+  /* The one page colour, and the hairlines drawn on it. */
+  --ground: #e5e5e5;
+  --rule: #c4c4c4;
 
   --margin: calc(0.0459184 * var(--cw));
   --gutter: calc(0.0102041 * var(--cw));
@@ -198,7 +200,7 @@
     --space-md: calc(0.0153061 * var(--cw));
     --space-lg: calc(0.0229592 * var(--cw));
     --space-xl: calc(0.0459184 * var(--cw));
-    --header-height: calc(0.054 * var(--cw));
+    --header-height: max(calc(0.05 * var(--cw)), 46px);
     --radius-te: 0;
   }
 }
@@ -261,12 +263,6 @@ body {
 @media (width >= 768px) {
   .desktop-only { display: block; }
   .mobile-only { display: none; }
-}
-
-/* The dial in the contact button winds round and springs back. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .contact-dial { transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1); }
-  .contact-button:hover .contact-dial { transform: rotate(150deg); }
 }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */
