@@ -1,20 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
+import { KitViewer } from "@/components/kit-viewer";
+import { Line, Word } from "@/components/words";
 import { PARTS } from "@/lib/kit";
 import { setDisplay } from "@/lib/lettering";
-
-/** A word in the display letters, `size` high, with its cap top at y. Square ends close the outline of a hollow word. */
-function Word({ text, x = 0, y, size, weight, gap, square }: { text: string; x?: number; y: number; size: number; weight: number; gap?: number; square?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size / 6})`} strokeWidth={weight} strokeLinecap={square ? "square" : "butt"}>
-      {setDisplay(text, gap).letters.map((l, i) => (
-        <path key={i} d={square ? l.d.replaceAll("6.4", "6").replaceAll("-0.4", "0").replaceAll("-0.3", "0").replaceAll("5.1", "4.8") : l.d} transform={`translate(${l.x} 0)`} />
-      ))}
-    </g>
-  );
-}
 
 /** The product's name plate: hollow name and what it is, stacked between rules like the print on a machine. */
 function NamePlate() {
@@ -68,48 +58,6 @@ function Digits({ n }: { n: number }) {
   );
 }
 
-function Line({ text }: { text: string }) {
-  const w = setDisplay(text).width;
-  return (
-    <svg viewBox={`-0.4 -0.4 ${w + 0.8} 6.8`} className="block h-[3.7vw] w-auto md:h-[max(1.25vw,12px)]" fill="none" stroke="currentColor" aria-hidden>
-      <Word text={text} y={0} size={6} weight={0.62} />
-    </svg>
-  );
-}
-
-const ZOOM = 1.6;
-
-/** The fitted vehicle. Choosing a part moves in on it; for parts inside, the body turns see-through. */
-function Vehicle({ active, onPick }: { active: number | null; onPick: (i: number) => void }) {
-  const part = active === null ? null : PARTS[active];
-  // Moves the part towards the middle, but never past the edge of the picture.
-  const shift = (v: number) => Math.max(1 - ZOOM, Math.min(0, 0.5 - v * ZOOM)) * 100;
-  const size = "(min-width: 768px) 100vw, 160vw"; // enough for the close view
-  return (
-    <div className="vehicle relative aspect-[3/2] overflow-hidden">
-      <div
-        className="absolute inset-0 origin-top-left transition-transform duration-700 ease-[cubic-bezier(0.3,0,0.1,1)] motion-reduce:transition-none"
-        style={{ transform: part ? `translate(${shift(part.at[0])}%, ${shift(part.at[1])}%) scale(${ZOOM})` : "none" }}
-      >
-        <Image src="/images/gypsy.webp" alt="a green Gypsy with the autonomy kit fitted, and nobody in the driver's seat" fill sizes={size} className={`transition-opacity duration-500 ${part?.inside ? "opacity-0" : ""}`} />
-        <Image src="/images/gypsy-inside.webp" alt="" fill sizes={size} className={`transition-opacity duration-500 ${part?.inside ? "" : "opacity-0"}`} />
-        {/* The list does the same job for keyboards and screen readers. */}
-        {PARTS.map((p, i) => (
-          <button
-            key={p.name}
-            type="button"
-            tabIndex={-1}
-            aria-hidden
-            onClick={() => onPick(i)}
-            className="absolute h-[14%] w-[16%] -translate-x-1/2 -translate-y-1/2 cursor-pointer"
-            style={{ left: `${p.at[0] * 100}%`, top: `${p.at[1] * 100}%` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** The autonomy kit: its name plate and parts list on the left, the vehicle it is fitted to on the right. */
 export function FlintSection() {
   const [hover, setHover] = useState<number | null>(null);
@@ -149,12 +97,12 @@ export function FlintSection() {
             </li>
           ))}
         </ul>
-        <p aria-live="polite" className="light order-4 mt-[4vw] min-h-[15vw] text-[4.6vw] leading-[6vw] md:mt-[1.4vw] md:min-h-[2.8em] md:text-[clamp(13px,1.32vw,19px)] md:leading-[1.4]">
+        <p aria-live="polite" className="light order-4 mt-[4vw] min-h-[15vw] text-[4.6vw] leading-[6vw] md:mt-[1.4vw] md:min-h-[4.2em] md:text-[clamp(13px,1.32vw,19px)] md:leading-[1.4]">
           {active === null ? "a kit that fits the vehicle you already have, and drives it." : PARTS[active].text}
         </p>
       </div>
       <div className="order-2 -mx-[var(--margin)] md:mx-0">
-        <Vehicle active={active} onPick={(i) => setPicked(picked === i ? null : i)} />
+        <KitViewer active={active} onPick={(i) => setPicked(picked === i ? null : i)} />
       </div>
 
       {/* The licence of the vehicle model asks for this credit. */}

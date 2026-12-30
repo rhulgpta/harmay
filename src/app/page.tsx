@@ -3,7 +3,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SignStrip } from "@/components/sign-strip";
 import { BackedBy } from "@/components/backed-by";
 import { Hero } from "@/components/hero";
-import { FlintSection } from "@/components/flint-section";
+import { FitsSection } from "@/components/fits-section";
+import { FlintSection } from "@/components/flint-section-still";
 import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <SignStrip />
         <FlintSection />
+        <FitsSection />
         <BackedBy />
         <WorkShowcase />
         <AllProjectsBar />

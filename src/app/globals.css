@@ -279,10 +279,60 @@ body {
   83%, 100% { opacity: 1; }
 }
 
-/* The vehicle picture fades out at its edges, so moving in on a part never shows a hard cut. */
+/* The vehicle pictures fade out at their edges, so a close-up never shows a hard cut. */
 .vehicle {
   mask-image: linear-gradient(to right, transparent, #000 7%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
   mask-composite: intersect;
+}
+
+/* A thin rule with an amber block on it. */
+.turn-slider {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  background: linear-gradient(#0f0e12, #0f0e12) center / 100% 1px no-repeat;
+  cursor: ew-resize;
+}
+.turn-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 12px;
+  background: var(--te-yellow);
+  border: 1px solid #0f0e12;
+}
+.turn-slider::-moz-range-thumb {
+  width: 20px;
+  height: 10px;
+  background: var(--te-yellow);
+  border: 1px solid #0f0e12;
+  border-radius: 0;
+}
+
+/* The row of vehicle drawings scrolls sideways, moved by its arrows or a swipe. */
+.fits-row {
+  scrollbar-width: none;
+}
+.fits-row::-webkit-scrollbar {
+  display: none;
+}
+.drawing path,
+.drawing circle,
+.drawing rect {
+  vector-effect: non-scaling-stroke;
+}
+/* Shapes whose stroke is itself the drawing, such as track links, scale with the picture. */
+.drawing [vector-effect="none"] {
+  vector-effect: none;
+}
+.drawing .fit {
+  fill: var(--te-yellow);
+  fill-opacity: 0.75;
+  stroke: #0f0e12;
+  transition: fill-opacity 0.2s;
+}
+.fits-cell:hover .fit {
+  fill-opacity: 1;
 }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */

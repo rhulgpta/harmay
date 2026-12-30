@@ -42,5 +42,6 @@ To make a password hash:
 node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(s.toString("hex")+":"+c.scryptSync(process.argv[1],s,32).toString("hex"))' 'your password'
 ```
 - The hero is a simulated lidar drive, drawn live by `src/components/lidar-drive.tsx`. It stands in until there is real footage; the film goes in its place in `src/components/hero.tsx`.
-- The vehicle in the flint section is two pictures, `public/images/gypsy.webp` and `gypsy-inside.webp`, rendered with Blender from a Sketchfab model by `scripts/gypsy-render.py`. The model is CC BY 4.0, so keep the credit in that section. The kit parts, their wording and positions are drafts in `src/lib/kit.ts` and that script.
+- The vehicle in the flint section is a set of photographs in `public/images/kit`: 24 that it turns through and 5 close-ups. `scripts/gypsy-render.py` makes them with Blender from a Sketchfab model, and `scripts/gypsy-pack.py` copies them in and writes `src/lib/kit-outlines.json`, where the amber boxes get their places. The model is CC BY 4.0, so keep the credit in that section. The kit itself, its parts and their wording are drafts, in `src/lib/kit.ts` and the render script.
+- The row under it, "one kit, many vehicles", is in `src/components/fits-section.tsx`, with its line drawings in `src/components/vehicle-drawings.tsx`. The types and wording are drafts too.
 - The display and sign letters are drawn in `src/lib/lettering.ts`. A letter missing there shows as a gap.
