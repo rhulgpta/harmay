@@ -4,7 +4,7 @@ import { SignStrip } from "@/components/sign-strip";
 import { BackedBy } from "@/components/backed-by";
 import { Hero } from "@/components/hero";
 import { FitsSection } from "@/components/fits-section";
-import { FlintSection } from "@/components/flint-section-still";
+import { FlintSection } from "@/components/flint-section";
 import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
 
 export default function Home() {

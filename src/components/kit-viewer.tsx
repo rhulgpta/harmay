@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Line } from "@/components/words";
+import { Digits, Line } from "@/components/words";
 import { CLOSE, PARTS, REST, TURN, type Corners } from "@/lib/kit";
+import { setDisplay } from "@/lib/lettering";
 
 const EDGES = [0, 1, 2, 3, 4, 5, 6, 7].flatMap((a) => [1, 2, 4].filter((bit) => !(a & bit)).map((bit) => [a, a | bit]));
 const SHOTS = [...new Set(PARTS.map((p) => p.shot))];
@@ -15,29 +16,48 @@ function Box({ corners }: { corners: Corners }) {
     <path
       d={EDGES.map(([a, b]) => `M${corners[a][0] * 300} ${corners[a][1] * 200} L${corners[b][0] * 300} ${corners[b][1] * 200}`).join(" ")}
       vectorEffect="non-scaling-stroke"
-      strokeWidth={1.8}
+      className="[stroke-width:1.1] md:[stroke-width:1.8]"
       strokeLinecap="round"
     />
   );
 }
 
-function Tag({ corners, text, below, onClick }: { corners: Corners; text: string; below?: boolean; onClick?: () => void }) {
-  const xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
-  const style = {
-    left: `${Math.min(0.8, Math.max(0.03, Math.min(...xs))) * 100}%`,
-    top: `${Math.min(0.86, Math.max(0.13, below ? Math.max(...ys) : Math.min(...ys))) * 100}%`,
-  };
-  const look = `absolute z-10 block bg-[var(--te-yellow)] px-[1.6vw] py-[1.2vw] text-black md:px-[0.55vw] md:py-[0.42vw] ${below ? "" : "-translate-y-full"}`;
-  const word = <Line text={text} weight={0.78} className="h-[2vw] md:h-[max(0.68vw,8px)]" />;
-  return onClick ? (
-    // The parts list does the same job for keyboards and screen readers.
-    <button type="button" tabIndex={-1} aria-hidden onClick={onClick} className={`${look} cursor-pointer`} style={style}>
-      {word}
-    </button>
-  ) : (
-    <span aria-hidden className={look} style={style}>
-      {word}
+type Label = { corners: Corners; text: string; below?: boolean };
+
+/** Puts each label on its box, at the left. Where two would touch, the later one moves further out. */
+function placeLabels(labels: Label[]) {
+  // Sizes as fractions of the picture, at the width of a desktop page, with some room to spare.
+  const high = 0.043;
+  const set: { left: number; top: number; wide: number }[] = [];
+  return labels.map(({ corners, text, below }) => {
+    const xs = corners.map((p) => p[0]), ys = corners.map((p) => p[1]);
+    const wide = 0.021 + setDisplay(text).width * 0.0021;
+    const left = Math.min(0.8, Math.max(0.03, Math.min(...xs)));
+    let top = Math.min(0.87, Math.max(0.09, below ? Math.max(...ys) : Math.min(...ys) - high * 0.84));
+    const hit = () => set.find((s) => left < s.left + s.wide && s.left < left + wide && Math.abs(top - s.top) < high);
+    for (let h = hit(), k = 0; h && k < 6; h = hit(), k++) top = below ? h.top + high : h.top - high;
+    set.push({ left, top, wide });
+    return { left: `${left * 100}%`, top: `${top * 100}%` };
+  });
+}
+
+function Tag({ text, n, style, onClick }: { text: string; n?: number; style: { left: string; top: string }; onClick?: () => void }) {
+  const word = (
+    <span className={`bg-[var(--te-yellow)] px-[1.6vw] py-[1.2vw] text-black md:px-[0.55vw] md:py-[0.42vw] ${n ? "hidden lg:block" : "block"}`}>
+      <Line text={text} weight={0.78} className="h-[2vw] md:h-[max(0.68vw,8px)]" />
     </span>
+  );
+  if (!onClick) return <span aria-hidden className="absolute z-10" style={style}>{word}</span>;
+  // The parts list does the same job for keyboards and screen readers. Small screens show the part's number in that list.
+  return (
+    <button type="button" tabIndex={-1} aria-hidden onClick={onClick} className="absolute z-10 cursor-pointer" style={style}>
+      {word}
+      {n && (
+        <span className="block h-[3.5vw] md:h-[1.9vw] lg:hidden">
+          <Digits n={n} />
+        </span>
+      )}
+    </button>
   );
 }
 
@@ -111,6 +131,8 @@ export function KitViewer({ active, onPick }: { active: number | null; onPick: (
 
   const part = active === null ? null : PARTS[active];
   const boxes = TURN[frame];
+  const spots = placeLabels(PARTS.map((p) => ({ corners: boxes[p.whole.box], text: p.name, below: p.whole.below })));
+  const closeSpots = part ? placeLabels(part.close.map((c) => ({ corners: CLOSE[part.shot][c.box], text: c.label, below: c.below }))) : [];
   const size = "(min-width: 768px) 66vw, 100vw";
 
   return (
@@ -142,7 +164,7 @@ export function KitViewer({ active, onPick }: { active: number | null; onPick: (
             ))}
           </svg>
           {PARTS.map((p, i) => (
-            <Tag key={p.name} corners={boxes[p.whole.box]} text={p.name} below={p.whole.below} onClick={() => onPick(i)} />
+            <Tag key={p.name} text={p.name} n={i + 1} style={spots[i]} onClick={() => onPick(i)} />
           ))}
         </div>
         {near &&
@@ -156,7 +178,7 @@ export function KitViewer({ active, onPick }: { active: number | null; onPick: (
                       <Box key={c.box} corners={CLOSE[shot][c.box]} />
                     ))}
                   </svg>
-                  {part.close.map((c) => c.label && <Tag key={c.box} corners={CLOSE[shot][c.box]} text={c.label} below={c.below} />)}
+                  {part.close.map((c, i) => <Tag key={c.box} text={c.label} style={closeSpots[i]} />)}
                 </>
               )}
             </div>

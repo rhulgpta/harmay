@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { KitViewer } from "@/components/kit-viewer";
-import { Line, Word } from "@/components/words";
+import { Digits, Line, Word } from "@/components/words";
 import { PARTS } from "@/lib/kit";
 import { setDisplay } from "@/lib/lettering";
 
@@ -35,25 +35,6 @@ function NamePlate() {
       <g transform={`translate(${W - disc} ${y3 + s2 / 2}) scale(${disc / 10})`} stroke="none" fill="currentColor">
         <path fillRule="evenodd" d="M0 -10 A10 10 0 1 1 0 10 A10 10 0 1 1 0 -10 Z M-7.6 -1.6 A7.8 7.8 0 0 1 7.6 -1.6 L2.9 -1.2 A3.4 3.4 0 0 0 -2.9 -1.2 Z M-7.7 1 L-3 1.4 A3.4 3.4 0 0 0 -1.2 3.2 L-1.2 7.7 A7.8 7.8 0 0 1 -7.7 1 Z M7.7 1 L3 1.4 A3.4 3.4 0 0 1 1.2 3.2 L1.2 7.7 A7.8 7.8 0 0 0 7.7 1 Z" />
       </g>
-    </svg>
-  );
-}
-
-// Which bars of a seven-segment digit are lit: top, top right, bottom right, bottom, bottom left, top left, middle.
-const LIT = ["1111110", "0110000", "1101101", "1111001", "0110011", "1011011", "1011111", "1110000", "1111111", "1111011"];
-const BARS = ["M1.5 1 H6.5", "M7 1.5 V6.5", "M7 7.5 V12.5", "M1.5 13 H6.5", "M1 7.5 V12.5", "M1 1.5 V6.5", "M1.5 7 H6.5"];
-
-/** A two-digit number on a small lit display. */
-function Digits({ n }: { n: number }) {
-  return (
-    <svg viewBox="-3.5 -3 28 20" className="h-full w-auto flex-none bg-[#0f0e12] text-[var(--te-yellow)]" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-      {[Math.floor(n / 10), n % 10].map((d, i) => (
-        <g key={i} transform={`translate(${i * 12.4 + 1.4} 0) skewX(-6)`}>
-          {BARS.map((b, k) => (
-            <path key={k} d={b} opacity={LIT[d][k] === "1" ? 1 : 0.13} />
-          ))}
-        </g>
-      ))}
     </svg>
   );
 }

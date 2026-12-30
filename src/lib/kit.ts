@@ -16,7 +16,7 @@ export type Part = {
   /** The close-up photograph, in public/images/kit. */
   shot: string;
   /** What is boxed in the close-up. */
-  close: { box: string; label?: string; below?: boolean }[];
+  close: { box: string; label: string; below?: boolean }[];
   /** What is boxed on the whole vehicle, and any more boxes that share its label. */
   whole: { box: string; also?: string[]; below?: boolean };
 };
