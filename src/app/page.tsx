@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SignStrip } from "@/components/sign-strip";
 import { BackedBy } from "@/components/backed-by";
 import { KitViewer } from "@/components/kit-viewer";
 import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
@@ -43,6 +44,7 @@ export default function Home() {
           </p>
         </section>
 
+        <SignStrip />
         <BackedBy />
         <WorkShowcase />
         <AllProjectsBar />

@@ -265,6 +265,21 @@ body {
   .mobile-only { display: none; }
 }
 
+/* The warning sign: unlit letters stay just visible, and the light catches after two short flickers. */
+.sign-main { opacity: 0.16; }
+.sign-strip.is-lit .sign-main { opacity: 1; filter: drop-shadow(0 0 5px rgb(250 180 19 / 0.45)); }
+@media (prefers-reduced-motion: no-preference) {
+  .sign-strip.is-lit .sign-main { animation: sign-on 1s linear 0.25s backwards; }
+}
+@keyframes sign-on {
+  0%, 9% { opacity: 0.16; }
+  10%, 22% { opacity: 0.85; }
+  23%, 52% { opacity: 0.2; }
+  53%, 66% { opacity: 0.95; }
+  67%, 82% { opacity: 0.4; }
+  83%, 100% { opacity: 1; }
+}
+
 /* Partner logos: sized by a per-logo height, larger on phones. */
 .backer {
   height: calc(var(--h) * 2.3);
