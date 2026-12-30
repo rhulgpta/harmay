@@ -1,7 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SignStrip } from "@/components/sign-strip";
-import { BackedBy } from "@/components/backed-by";
 import { Hero } from "@/components/hero";
 import { FitsSection } from "@/components/fits-section";
 import { FlintSection } from "@/components/flint-section";
@@ -13,7 +12,6 @@ export default function Home() {
       <SiteHeader over />
       <main className="flex flex-1 flex-col">
         <Hero />
-        <BackedBy />
         <SignStrip />
         <FlintSection />
         <FitsSection />

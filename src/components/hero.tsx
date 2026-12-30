@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LidarDrive } from "@/components/lidar-drive";
 
-/** The first screen: a moving picture edge to edge, with the heading and two links at the bottom left. The film goes where LidarDrive is. */
+/** The first screen: a moving picture edge to edge, with the heading, two links and the backer along the bottom. The film goes where LidarDrive is. */
 export function Hero() {
   return (
     <section className="relative flex h-[100svh] min-h-[420px] flex-col justify-end overflow-hidden bg-[#0f0e12] text-white">
@@ -22,8 +23,13 @@ export function Hero() {
             </Link>
           </nav>
         </div>
-        <p className="light mt-[8vw] text-[2.9vw] text-white/70 md:mt-0 md:text-[max(0.8vw,11px)]">simulated lidar view</p>
+        {/* Level with the buttons on wide screens, under them on phones. */}
+        <div className="light mt-[10vw] flex items-center gap-[4vw] md:mt-0 md:h-[clamp(36px,4vw,66px)] md:gap-[1.6vw]">
+          <p className="text-[3.8vw] text-white/70 md:text-[clamp(12px,1.1vw,20px)]">backed by</p>
+          <Image src="/marks/idex.png" alt="iDEX, Innovations for Defence Excellence" width={869} height={176} loading="eager" className="h-[7vw] w-auto invert md:h-[clamp(24px,2.5vw,46px)]" />
+        </div>
       </div>
+      <p className="light absolute top-[24vw] right-[var(--margin)] text-[2.9vw] text-white/70 md:top-[8.5vw] md:text-[max(0.8vw,11px)]">simulated lidar view</p>
     </section>
   );
 }
