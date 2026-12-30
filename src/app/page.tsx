@@ -13,10 +13,10 @@ export default function Home() {
       <SiteHeader over />
       <main className="flex flex-1 flex-col">
         <Hero />
+        <BackedBy />
         <SignStrip />
         <FlintSection />
         <FitsSection />
-        <BackedBy />
         <WorkShowcase />
         <AllProjectsBar />
       </main>

@@ -5,7 +5,7 @@ Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics fo
 ## Before launch
 
 - `src/lib/site.ts`: add the email and address. The enquiry form stays off until there is an email.
-- `src/components/backed-by.tsx`: add partner logos, or remove the section.
+- `src/components/backed-by.tsx`: hidden. Set `SHOWN` to true once each organisation is confirmed and has agreed to its logo being shown.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
 - `/autonomy`, `/platforms`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
 - The nav list is in `src/lib/nav.ts`. Working product names: flint (autonomy kit), ratha (high-mobility UGV), sutra (command software).

@@ -334,11 +334,3 @@ body {
 .fits-cell:hover .fit {
   fill-opacity: 1;
 }
-
-/* Partner logos: sized by a per-logo height, larger on phones. */
-.backer {
-  height: calc(var(--h) * 2.3);
-}
-@media (width >= 768px) {
-  .backer { height: var(--h); }
-}
