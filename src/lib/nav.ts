@@ -6,7 +6,7 @@ export const NAV: { label: string; href: string; items: SubItem[] }[] = [
     label: "autonomy",
     href: "/autonomy",
     items: [
-      { label: "sarathi", note: "autonomy kit", href: "/#sarathi" },
+      { label: "flint", note: "autonomy kit", href: "/#flint" },
       { label: "sutra", note: "command software", href: "/autonomy#sutra" },
     ],
   },

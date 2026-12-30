@@ -8,7 +8,7 @@ Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics fo
 - `src/components/backed-by.tsx`: add partner logos, or remove the section.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
 - `/autonomy`, `/platforms`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
-- The nav list is in `src/lib/nav.ts`. Working product names: sarathi (autonomy kit), ratha (high-mobility UGV), sutra (command software).
+- The nav list is in `src/lib/nav.ts`. Working product names: flint (autonomy kit), ratha (high-mobility UGV), sutra (command software).
 
 ## Stack
 
@@ -42,5 +42,5 @@ To make a password hash:
 node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(s.toString("hex")+":"+c.scryptSync(process.argv[1],s,32).toString("hex"))' 'your password'
 ```
 - The hero is a simulated lidar drive, drawn live by `src/components/lidar-drive.tsx`. It stands in until there is real footage; the film goes in its place in `src/components/hero.tsx`.
-- The vehicle in the sarathi section is `public/models/gypsy.solid`, made from a Sketchfab model by `scripts/gypsy-solid.py`. The model is CC BY 4.0, so keep the credit in that section. The kit parts, their wording and positions are drafts in `src/lib/kit.ts`.
+- The vehicle in the flint section is two pictures, `public/images/gypsy.webp` and `gypsy-inside.webp`, rendered with Blender from a Sketchfab model by `scripts/gypsy-render.py`. The model is CC BY 4.0, so keep the credit in that section. The kit parts, their wording and positions are drafts in `src/lib/kit.ts` and that script.
 - The display and sign letters are drawn in `src/lib/lettering.ts`. A letter missing there shows as a gap.

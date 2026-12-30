@@ -47,8 +47,8 @@ export function SignStrip() {
       className={`sign-strip ${lit ? "is-lit" : ""} te-page flex h-[13vw] items-center justify-center bg-[#0f0e12] text-[var(--te-yellow)] md:grid md:h-[max(3.4vw,40px)] md:grid-cols-[1fr_auto_1fr]`}
     >
       <span className="hidden opacity-70 md:block">
-        <span className="sr-only">sarathi</span>
-        <Sign text="sarathi" className="h-[max(0.75vw,9px)]" />
+        <span className="sr-only">flint</span>
+        <Sign text="flint" className="h-[max(0.75vw,9px)]" />
       </span>
       <p className="sign-main">
         <span className="sr-only">unmanned, keep clear</span>

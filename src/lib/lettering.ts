@@ -9,6 +9,7 @@ export const SIGN: Record<string, string> = {
   C: "M4 1.2 L2.8 0 H1.2 L0 1.2 V4.8 L1.2 6 H2.8 L4 4.8",
   D: "M0 0 H2.6 L4 1.4 V4.6 L2.6 6 H0 Z",
   E: "M4 0 H0 V6 H4 M0 3 H3.2",
+  F: "M4 0 H0 V6 M0 3 H3.2",
   H: "M0 0 V6 M4 0 V6 M0 3 H4",
   I: "M2 0 V6",
   K: "M0 0 V6 M4 0 L0 3.4 M1.3 2.4 L4 6",

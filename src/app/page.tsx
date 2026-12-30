@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SignStrip } from "@/components/sign-strip";
 import { BackedBy } from "@/components/backed-by";
 import { Hero } from "@/components/hero";
-import { SarathiSection } from "@/components/sarathi-section";
+import { FlintSection } from "@/components/flint-section";
 import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
       <main className="flex flex-1 flex-col">
         <Hero />
         <SignStrip />
-        <SarathiSection />
+        <FlintSection />
         <BackedBy />
         <WorkShowcase />
         <AllProjectsBar />

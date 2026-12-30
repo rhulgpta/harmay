@@ -279,6 +279,12 @@ body {
   83%, 100% { opacity: 1; }
 }
 
+/* The vehicle picture fades out at its edges, so moving in on a part never shows a hard cut. */
+.vehicle {
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
 /* Partner logos: sized by a per-logo height, larger on phones. */
 .backer {
   height: calc(var(--h) * 2.3);
