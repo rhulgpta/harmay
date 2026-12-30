@@ -4,8 +4,8 @@ import { HarmayLogo } from "@/components/nav-icons";
 import { ADDRESS_LINES } from "@/lib/site";
 
 const links = [
-  { label: "land", href: "/land" },
-  { label: "software", href: "/software" },
+  { label: "autonomy", href: "/autonomy" },
+  { label: "platforms", href: "/platforms" },
   { label: "research", href: "/research" },
   { label: "work", href: "/work" },
   { label: "open roles", href: "/contact#work-with-us" },
@@ -40,7 +40,7 @@ export function SiteFooter({ dark = false, ground }: { dark?: boolean; ground?: 
       <footer className="mobile-only bg-[#0f0e12] text-[#f5f5f5]" style={{ padding: "var(--space-xl) var(--margin)" }}>
         <Link
           href="/contact"
-          className="fs-20 light block w-full rounded-[2vw] bg-[#b2b2b2] text-center text-[#0f0e12]"
+          className="fs-20 light block w-full bg-[#b2b2b2] text-center text-[#0f0e12]"
           style={{ padding: "var(--space-sm) 0", marginBottom: "var(--space-lg)" }}
         >
           contact us

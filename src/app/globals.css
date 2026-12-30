@@ -198,7 +198,7 @@
     --space-md: calc(0.0153061 * var(--cw));
     --space-lg: calc(0.0229592 * var(--cw));
     --space-xl: calc(0.0459184 * var(--cw));
-    --header-height: max(calc(0.036 * var(--cw)), 44px);
+    --header-height: calc(0.054 * var(--cw));
     --radius-te: 0;
   }
 }
@@ -263,12 +263,10 @@ body {
   .mobile-only { display: none; }
 }
 
-/* Nav links stay hidden until the bar is hovered or focused. Touch screens have no hover, so they always show there. */
-@media (hover: hover) {
-  .nav-links { opacity: 0; pointer-events: none; transition: opacity 0.15s; }
-  .nav-bar:hover .nav-links, .nav-bar:has(:focus-visible) .nav-links { opacity: 1; pointer-events: auto; }
-  /* Keeps the links open while the cursor moves between columns. */
-  .nav-bar:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: max(3.4vw, 40px); z-index: -1; }
+/* The dial in the contact button winds round and springs back. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-dial { transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1); }
+  .contact-button:hover .contact-dial { transform: rotate(150deg); }
 }
 
 /* Partner logos: sized by a per-logo height, larger on phones. */

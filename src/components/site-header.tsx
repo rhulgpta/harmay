@@ -2,28 +2,38 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HarmayLogo } from "@/components/nav-icons";
+import { DialMark, HarmayLogo } from "@/components/nav-icons";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { NAV, type NavItem } from "@/lib/nav";
+import { NAV } from "@/lib/nav";
 
 /**
  * `dark` is for black pages; `rule` draws a hairline under the bar on plain white ones.
- * The bar shows only names. Each group's links appear below its name, all together, on hover or keyboard focus.
+ * Titles stand on the page grid. At 1.84vw and weight 200, Inter has the letter height and
+ * stroke thickness of teenage.engineering's nav titles.
  */
 export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rule?: boolean }) {
   return (
     <>
       <header
-        className={`nav-bar desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
+        className={`desktop-only absolute inset-x-0 top-0 z-40 border-b ${rule ? "border-[var(--rule)]" : "border-transparent"} ${dark ? "text-[#f1f2f2]" : "text-black"}`}
         style={{ height: "var(--header-height)" }}
       >
-        <nav aria-label="main" className="nav-head te-page relative grid h-full grid-cols-12 items-center">
-          <Link href="/" aria-label="harmay industries, home" className="col-span-2 w-[max(8.4vw,84px)]">
+        <nav aria-label="main" className="nav-head te-page grid h-full grid-cols-12 items-center text-[1.84vw] leading-none">
+          <Link href="/" aria-label="harmay industries, home" className="col-span-4 w-[9.93vw]">
             <HarmayLogo className="block h-auto w-full" />
           </Link>
           {NAV.map((g) => (
-            <NavGroup key={g.label} group={g} />
+            <Link key={g.label} href={g.href} className="te-link col-span-2 justify-self-start">
+              {g.label}
+            </Link>
           ))}
+          <Link
+            href="/contact"
+            className={`contact-button light col-span-2 flex h-[3.3vw] items-center gap-[0.8vw] justify-self-end pr-[1.3vw] pl-[0.65vw] text-[1.45vw] whitespace-nowrap ${dark ? "bg-[#f1f2f2] text-black" : "bg-[#0f0e12] text-[#f5f5f5]"}`}
+          >
+            <ButtonDial className="size-[2vw]" />
+            contact us
+          </Link>
         </nav>
       </header>
       <MobileHeader dark={dark} />
@@ -31,31 +41,12 @@ export function SiteHeader({ dark = false, rule = false }: { dark?: boolean; rul
   );
 }
 
-function NavGroup({ group: g }: { group: NavItem }) {
+/** The dial from the contact page. It turns like a dialled number when its button is hovered. */
+function ButtonDial({ className }: { className: string }) {
   return (
-    <div className="col-span-2 flex h-full items-center text-[max(1.4vw,15px)]">
-      {g.href ? (
-        <Link href={g.href} className="te-link">
-          {g.label}
-        </Link>
-      ) : (
-        <span>{g.label}</span>
-      )}
-      <ul className="nav-links absolute top-full text-[max(0.9vw,11px)] leading-[1.5] whitespace-nowrap">
-        {g.links.map((l) => (
-          <li key={l.label}>
-            {l.href ? (
-              <Link href={l.href} className="te-link">
-                {l.label}
-              </Link>
-            ) : (
-              <span className="opacity-60">{l.label}</span>
-            )}
-            {l.note && <span className="opacity-60 max-lg:hidden"> {l.note}</span>}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <span aria-hidden className={`contact-dial block flex-none ${className}`}>
+      <DialMark className="block h-full w-full" />
+    </span>
   );
 }
 
@@ -120,30 +111,22 @@ function MobileHeader({ dark }: { dark: boolean }) {
             {/* The list sits at the top, the logo at the bottom. */}
             <ul>
               {NAV.map((g) => (
-                <li key={g.label} className="border-t border-[#272727]" style={{ paddingTop: "3vw", paddingBottom: "4vw" }}>
-                  {g.href ? (
-                    <Link href={g.href} onClick={() => setMenu(false)} className="block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
-                      {g.label}
-                    </Link>
-                  ) : (
-                    <span className="block" style={{ fontSize: "9vw", lineHeight: 1.2 }}>
-                      {g.label}
-                    </span>
-                  )}
-                  <div className="flex flex-col text-[4vw] text-[#a1a7af]" style={{ gap: "1vw", marginTop: "1.5vw" }}>
-                    {g.links.map((l) =>
-                      l.href ? (
-                        <Link key={l.label} href={l.href} onClick={() => setMenu(false)}>
-                          {l.label}
-                          {l.note && <span className="text-[#767676]"> {l.note}</span>}
-                        </Link>
-                      ) : (
-                        <span key={l.label} className="text-[#767676]">{l.label}</span>
-                      ),
-                    )}
-                  </div>
+                <li key={g.label} className="border-t border-[#272727]">
+                  <Link href={g.href} onClick={() => setMenu(false)} className="block py-[4.5vw] text-[9vw] leading-[1.2]">
+                    {g.label}
+                  </Link>
                 </li>
               ))}
+              <li className="border-t border-[#272727] pt-[6vw]">
+                <Link
+                  href="/contact"
+                  onClick={() => setMenu(false)}
+                  className="light flex h-[16vw] items-center gap-[3.4vw] bg-[#f1f2f2] px-[3.4vw] text-[6.4vw] text-black"
+                >
+                  <ButtonDial className="size-[9.4vw]" />
+                  contact us
+                </Link>
+              </li>
             </ul>
             <HarmayLogo className="mx-auto mt-[10vw] w-[40vw] text-[#b2b2b2]" />
           </nav>

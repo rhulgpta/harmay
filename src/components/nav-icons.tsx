@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { HARMAY_LETTERS, HARMAY_MARK } from "@/components/harmay-logo-paths";
 
 /** Harmay logo in a horizontal lockup: mark, then wordmark. Always solid. */
@@ -14,13 +15,15 @@ export function HarmayLogo({ className }: { className?: string }) {
 
 /** A large rotary dial for the contact page: ten finger holes, a centre hole and a finger stop. */
 export function DialMark({ className }: { className?: string }) {
+  // Each dial needs its own mask name, because a page can hold several.
+  const mask = useId();
   const holes = Array.from({ length: 10 }, (_, i) => {
     const a = ((-15 - i * 30) * Math.PI) / 180;
     return [50 + Math.cos(a) * 34.5, 50 + Math.sin(a) * 34.5];
   });
   return (
     <svg viewBox="0 0 100 100" className={className} role="img" aria-label="telephone dial">
-      <mask id="dial-holes">
+      <mask id={mask}>
         <rect width="100" height="100" fill="#fff" />
         {holes.map(([x, y], i) => (
           <circle key={i} cx={x} cy={y} r="8.2" fill="#000" />
@@ -28,7 +31,7 @@ export function DialMark({ className }: { className?: string }) {
         <circle cx="50" cy="50" r="8.2" fill="#000" />
         <path d="M71.8 68.6 C75 74 80 77 85 76.3 C87 76 88.5 75 90.5 76.5 L98 82 L87 92 L83.9 83.6 C76.5 82 71.5 77 69.3 71 C68.6 68.8 70.8 67.4 71.8 68.6 Z" fill="#000" />
       </mask>
-      <circle cx="50" cy="50" r="48" fill="currentColor" mask="url(#dial-holes)" />
+      <circle cx="50" cy="50" r="48" fill="currentColor" mask={`url(#${mask})`} />
     </svg>
   );
 }

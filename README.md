@@ -7,8 +7,8 @@ Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics fo
 - `src/lib/site.ts`: add the email and address. The enquiry form stays off until there is an email.
 - `src/components/backed-by.tsx`: add partner logos, or remove the section.
 - `src/components/work-showcase.tsx`: check the draft project text and add images.
-- `/land`, `/software`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
-- The nav list is in `src/lib/nav.ts`. The product names (sarathi, ratha, sutra) are working names.
+- `/autonomy`, `/platforms`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
+- The nav list is in `src/lib/nav.ts`. Working product names, not shown on the site yet: sarathi (autonomy kit), ratha (high-mobility UGV), sutra (command software).
 
 ## Stack
 
