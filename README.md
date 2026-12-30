@@ -41,4 +41,6 @@ To make a password hash:
 ```bash
 node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(s.toString("hex")+":"+c.scryptSync(process.argv[1],s,32).toString("hex"))' 'your password'
 ```
-- The hero vehicle is `public/models/gypsy.wire`, made from a Sketchfab model by `scripts/gypsy-wire.py`. The model is CC BY 4.0, so keep the credit in the hero. The kit parts, their wording and positions are drafts in `src/lib/kit.ts`.
+- The hero is a simulated lidar drive, drawn live by `src/components/lidar-drive.tsx`. It stands in until there is real footage; the film goes in its place in `src/components/hero.tsx`.
+- The vehicle in the sarathi section is `public/models/gypsy.solid`, made from a Sketchfab model by `scripts/gypsy-solid.py`. The model is CC BY 4.0, so keep the credit in that section. The kit parts, their wording and positions are drafts in `src/lib/kit.ts`.
+- The display and sign letters are drawn in `src/lib/lettering.ts`. A letter missing there shows as a gap.

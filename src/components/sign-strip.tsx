@@ -2,38 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-
-/**
- * Lettering for the warning sign: one rounded stroke per line, like the signs on unmanned vehicles.
- * Each letter is 4 wide and 6 tall, with y down from the top. Add letters here before using new words.
- */
-const LETTERS: Record<string, string> = {
-  A: "M0 6 V1.6 L1.6 0 H2.4 L4 1.6 V6 M0 3.6 H4",
-  C: "M4 1.2 L2.8 0 H1.2 L0 1.2 V4.8 L1.2 6 H2.8 L4 4.8",
-  D: "M0 0 H2.6 L4 1.4 V4.6 L2.6 6 H0 Z",
-  E: "M4 0 H0 V6 H4 M0 3 H3.2",
-  H: "M0 0 V6 M4 0 V6 M0 3 H4",
-  I: "M2 0 V6",
-  K: "M0 0 V6 M4 0 L0 3.4 M1.3 2.4 L4 6",
-  L: "M0 0 V6 H4",
-  M: "M0 6 V0 L2 2.6 L4 0 V6",
-  N: "M0 6 V0 L4 6 V0",
-  O: "M1.2 0 H2.8 L4 1.2 V4.8 L2.8 6 H1.2 L0 4.8 V1.2 Z",
-  P: "M0 6 V0 H2.9 L4 1.1 V2.3 L2.9 3.4 H0",
-  Q: "M1.2 0 H2.8 L4 1.2 V4.8 L2.8 6 H1.2 L0 4.8 V1.2 Z M2.5 4.3 L4.2 6.2",
-  R: "M0 6 V0 H2.9 L4 1.1 V2.3 L2.9 3.4 H0 M2.2 3.4 L4 6",
-  S: "M4 1 L3 0 H1 L0 1 V2 L1 3 H3 L4 4 V5 L3 6 H1 L0 5",
-  T: "M0 0 H4 M2 0 V6",
-  U: "M0 0 V4.8 L1.2 6 H2.8 L4 4.8 V0",
-  "-": "M0.6 3 H3.4",
-};
-const STEP = 5.7;
+import { SIGN, SIGN_STEP } from "@/lib/lettering";
 
 function Sign({ text, className }: { text: string; className: string }) {
   const chars = text.toUpperCase().split("");
   return (
     <svg
-      viewBox={`-0.6 -0.6 ${chars.length * STEP - STEP + 5.2} 7.2`}
+      viewBox={`-0.6 -0.6 ${chars.length * SIGN_STEP - SIGN_STEP + 5.2} 7.2`}
       className={`block w-auto ${className}`}
       fill="none"
       stroke="currentColor"
@@ -42,7 +17,7 @@ function Sign({ text, className }: { text: string; className: string }) {
       strokeLinejoin="round"
       aria-hidden
     >
-      {chars.map((c, i) => LETTERS[c] && <path key={i} d={LETTERS[c]} transform={`translate(${i * STEP} 0)`} />)}
+      {chars.map((c, i) => SIGN[c] && <path key={i} d={SIGN[c]} transform={`translate(${i * SIGN_STEP} 0)`} />)}
     </svg>
   );
 }

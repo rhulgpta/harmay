@@ -146,7 +146,6 @@
   --te-grey-600: #767676;
   --te-grey-900: #4d4d4d;
   --te-grey-1000: #272727;
-  --te-orange: #f05a24;
   --te-green: #006837;
   --te-blue: #0071bb;
   --te-yellow: #fab413;
@@ -213,8 +212,8 @@ body {
 }
 
 ::selection {
-  background: var(--te-orange);
-  color: #fff;
+  background: var(--te-yellow);
+  color: #0f0e12;
 }
 
 .fs-10 { font-size: var(--fs-10); line-height: var(--lh-10); }

@@ -5,19 +5,16 @@ import Link from "next/link";
 const projects = [
   {
     title: "patrol",
-    accent: "var(--te-blue)",
     body: "a tracked ground vehicle for perimeters, yards and forward roads. it holds a waypoint loop on its own, and hands back the sticks the moment an operator takes the link.",
     href: "/work#patrol",
   },
   {
     title: "reconnaissance",
-    accent: "var(--te-green)",
     body: "survey from the air for ground that is poorly mapped. the quadcopter flies a grid with the camera pointed straight down, and brings back a map the unit can plan on.",
     href: "/work#reconnaissance",
   },
   {
     title: "engineering",
-    accent: "var(--te-orange)",
     body: "unmanned machines for route clearance, digging and the heavy repetitive loop. the person stays off the hazard; the machine keeps the cycle.",
     href: "/work#engineering",
   },
@@ -44,7 +41,7 @@ export function WorkShowcase() {
           className="flex flex-col px-[var(--margin)] pt-[8vw] pb-[12vw] [order:var(--o)] md:[order:0] md:px-[3.4vw] md:pt-[2.6vw] md:pb-[3.2vw]"
           style={{ "--o": i * 2 + 1 } as React.CSSProperties}
         >
-          <h3 className="light text-[5.4vw] leading-[6.6vw] md:text-[min(1.32vw,19px)] md:leading-[min(1.85vw,27px)]" style={{ color: p.accent }}>
+          <h3 className="light text-[5.4vw] leading-[6.6vw] md:text-[min(1.32vw,19px)] md:leading-[min(1.85vw,27px)]">
             {p.title}
           </h3>
           <p className="light mt-[1vw] text-[5vw] leading-[6.6vw] md:mt-[0.2vw] md:text-[min(1.32vw,19px)] md:leading-[min(1.85vw,27px)]">{p.body}</p>

@@ -48,7 +48,7 @@ export default async function ContactPage() {
         </section>
 
         <section id="work-with-us" className="te-page flex scroll-mt-[10vw] flex-col items-center pt-[30vw] pb-[26vw] text-center md:pt-[12vw] md:pb-[10vw]">
-          <BriefcaseMark className="w-[42vw] text-[var(--te-orange)] md:w-[13vw]" />
+          <BriefcaseMark className="w-[42vw] text-[var(--te-yellow)] md:w-[13vw]" />
           <h2 className={`${heading} mt-[9vw] md:mt-[3.4vw]`}>work with us.</h2>
           {roles.length === 0 ? (
             <>

@@ -8,9 +8,10 @@ import { NAV, type SubItem } from "@/lib/nav";
 
 /**
  * Logo on the left, titles and the contact button together on the right.
+ * `over` is for a page that opens with a dark picture: white, with no ground of its own.
  * Pointing at a title fades the others and shows its items below it, on the page's own grey.
  */
-export function SiteHeader() {
+export function SiteHeader({ over = false }: { over?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -19,7 +20,7 @@ export function SiteHeader() {
         onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(null)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(null)}
         onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
-        className="desktop-only absolute inset-x-0 top-0 z-40 text-black"
+        className={`desktop-only absolute inset-x-0 top-0 z-40 ${over ? "text-white" : "text-black"}`}
         style={{ height: "var(--header-height)" }}
       >
         <nav aria-label="main" className="nav-head te-page relative z-10 flex h-full items-center text-[max(1.6vw,14px)] leading-none">
@@ -52,7 +53,7 @@ export function SiteHeader() {
               >
                 {g.items.map((s) => (
                   <li key={s.label}>
-                    <Item item={s} />
+                    <Item item={s} noteClass={over ? "text-white/75" : undefined} />
                   </li>
                 ))}
               </ul>
@@ -61,22 +62,22 @@ export function SiteHeader() {
           <Link
             href="/contact"
             onPointerEnter={() => setOpen(null)}
-            className="light flex h-[max(2.9vw,28px)] items-center gap-[0.7vw] bg-[#0f0e12] pr-[1.1vw] pl-[0.6vw] text-[max(1.3vw,12px)] whitespace-nowrap text-[#f5f5f5]"
+            className={`light flex h-[max(2.9vw,28px)] items-center gap-[0.7vw] pr-[1.1vw] pl-[0.6vw] text-[max(1.3vw,12px)] whitespace-nowrap ${over ? "bg-[#f5f5f5] text-black" : "bg-[#0f0e12] text-[#f5f5f5]"}`}
           >
             <DialMark className="size-[max(1.75vw,17px)] flex-none" />
             contact us
           </Link>
         </nav>
         {/* The bar's own ground, a little taller while items show, so nothing on the page runs behind them. */}
-        <div aria-hidden className={`absolute inset-x-0 top-0 bg-[var(--ground)] ${open === null ? "h-full" : "h-[max(8.9vw,92px)]"}`} />
+        {!over && <div aria-hidden className={`absolute inset-x-0 top-0 bg-[var(--ground)] ${open === null ? "h-full" : "h-[max(8.9vw,92px)]"}`} />}
       </header>
-      <MobileHeader />
+      <MobileHeader over={over} />
     </>
   );
 }
 
-function Item({ item: s, onClick }: { item: SubItem; onClick?: () => void }) {
-  const note = s.note && <span className="text-[#5f5f5f]"> {s.note}</span>;
+function Item({ item: s, onClick, noteClass = "text-[#5f5f5f]" }: { item: SubItem; onClick?: () => void; noteClass?: string }) {
+  const note = s.note && <span className={noteClass}> {s.note}</span>;
   return s.href ? (
     <Link href={s.href} onClick={onClick} className="group/item block">
       <span className="underline-offset-[0.2em] group-hover/item:underline">{s.label}</span>
@@ -90,10 +91,11 @@ function Item({ item: s, onClick }: { item: SubItem; onClick?: () => void }) {
   );
 }
 
-function MobileHeader() {
+function MobileHeader({ over }: { over: boolean }) {
   const [menu, setMenu] = useState(false);
   // "top": resting at the top of the page. "shown": overlaid while scrolling up. "hidden": faded out while scrolling down.
   const [mode, setMode] = useState<"top" | "shown" | "hidden">("top");
+  const [light, setLight] = useState(over);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -103,15 +105,16 @@ function MobileHeader() {
       else if (y < last - 4) setMode("shown");
       else if (y > last + 4) setMode("hidden");
       last = y;
+      setLight(over && y < window.innerHeight - 50);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [over]);
 
   // Always transparent: the logo and dots float over whatever is underneath.
   return (
     <header
-      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 text-black ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
+      className={`mobile-only fixed inset-x-0 top-0 z-40 transition-opacity duration-300 ${light ? "text-white" : "text-black"} ${mode === "hidden" ? "pointer-events-none opacity-0" : "opacity-100"}`}
       style={{ padding: "4.6vw 4.6vw 3.4vw" }}
     >
       <div className="flex items-start justify-between">
