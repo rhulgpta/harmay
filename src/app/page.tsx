@@ -5,7 +5,7 @@ import { Hero } from "@/components/hero";
 import { FitsSection } from "@/components/fits-section";
 import { FlintSection } from "@/components/flint-section";
 import { RathaSection } from "@/components/ratha-section";
-import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
+import { DemoBar, ProductBlocks } from "@/components/product-blocks";
 
 export default function Home() {
   return (
@@ -17,8 +17,8 @@ export default function Home() {
         <FlintSection />
         <FitsSection />
         <RathaSection />
-        <WorkShowcase />
-        <AllProjectsBar />
+        <ProductBlocks />
+        <DemoBar />
       </main>
       <SiteFooter />
     </div>

@@ -7,8 +7,8 @@ Company site for Harmay Industries Pvt. Ltd.: autonomous systems and robotics fo
 - `src/lib/site.ts`: add the email and address. The enquiry form stays off until there is an email.
 - The iDEX logo in `src/components/hero.tsx`: add other backers beside it only once they are confirmed and agree to be shown.
 - `src/components/ratha-section.tsx`: the pictures are a concept made by `scripts/ugv-render.py`, and the four loads are a draft. Confirm the loads, and swap in real pictures.
-- `src/components/work-showcase.tsx`: check the draft project text and add images.
-- `/autonomy`, `/platforms`, `/work` and `/company` are linked but not built, so they show the page-not-found screen.
+- `src/components/product-blocks.tsx`: check the draft text. The sutra map is made up, by `scripts/sutra-map.py`; swap in a real screen.
+- `/autonomy`, `/platforms` and `/company` are linked but not built, so they show the page-not-found screen.
 - The nav list is in `src/lib/nav.ts`. Working product names: flint (autonomy kit), ratha (high-mobility UGV), sutra (command software).
 
 ## Stack

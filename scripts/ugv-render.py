@@ -2,6 +2,7 @@
 
   pip install bpy numpy pillow          (Python 3.13)
   python scripts/ugv-render.py public/images/ugv WIDTH SAMPLES LOAD...      LOAD: open, supply, casualty, watch
+                                                                            or front, a tall picture for the product blocks
 
 A concept, built from nothing here: replace it once there is a real design. It borrows the materials, the parts builder and the
 studio from gypsy-render.py, so both vehicles look as if they were taken in the same room. Sizes are in cm: x left, y up, z front.
@@ -181,8 +182,11 @@ aim, at = P(-4, 132, 0), P(820, 205, 900)
 cam.location = at; cam.rotation_euler = (aim - at).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 74; cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (aim - at).length * 0.9; cam.data.dof.aperture_fstop = 11
 def shoot(path, spp): c.samples = spp; r.filepath = path; bpy.ops.render.render(write_still=True); return np.asarray(Image.open(path).convert("RGBA")).astype(float)
 for name in wanted:
+    if name == "front":
+        aim, at = P(0, 148, 0), P(330, 120, 1180); cam.location = at; cam.rotation_euler = (aim - at).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 96
+        r.resolution_y = round(width / 0.85); cam.data.sensor_fit = "HORIZONTAL"; cam.data.dof.focus_distance = (aim - at).length * 0.88
     for k, v in LOADS.items():
-        for o in v: o.hide_render = k != name
+        for o in v: o.hide_render = k != ("watch" if name == "front" else name)
     for o in base: o.hide_render = False
     with tempfile.TemporaryDirectory() as tmp:
         full = shoot(tmp + "/a.png", samples)

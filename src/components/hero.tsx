@@ -18,8 +18,8 @@ export function Hero() {
             <Link href="/contact" className="flex h-[12.6vw] items-center bg-[#f5f5f5] px-[5vw] text-black md:h-[2.76em] md:px-[1.1em]">
               request a pilot
             </Link>
-            <Link href="#work" className="te-link">
-              see our work
+            <Link href="#products" className="te-link">
+              see our products
             </Link>
           </nav>
         </div>

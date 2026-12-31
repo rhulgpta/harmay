@@ -7,7 +7,7 @@ const links = [
   { label: "autonomy", href: "/autonomy" },
   { label: "platforms", href: "/platforms" },
   { label: "research", href: "/research" },
-  { label: "work", href: "/work" },
+  { label: "products", href: "/#products" },
   { label: "open roles", href: "/contact#work-with-us" },
   { label: "privacy", href: "/privacy" },
   { label: "contact", href: "/contact" },
