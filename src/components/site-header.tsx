@@ -107,6 +107,8 @@ function MobileHeader({ over }: { over: boolean }) {
       last = y;
       setLight(over && y < window.innerHeight - 50);
     };
+    // The page may open part of the way down, from a link to a section.
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [over]);
