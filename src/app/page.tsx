@@ -4,6 +4,7 @@ import { SignStrip } from "@/components/sign-strip";
 import { Hero } from "@/components/hero";
 import { FitsSection } from "@/components/fits-section";
 import { FlintSection } from "@/components/flint-section";
+import { RathaSection } from "@/components/ratha-section";
 import { AllProjectsBar, WorkShowcase } from "@/components/work-showcase";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <SignStrip />
         <FlintSection />
         <FitsSection />
+        <RathaSection />
         <WorkShowcase />
         <AllProjectsBar />
       </main>

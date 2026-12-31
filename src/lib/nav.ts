@@ -14,7 +14,7 @@ export const NAV: { label: string; href: string; items: SubItem[] }[] = [
     label: "platforms",
     href: "/platforms",
     items: [
-      { label: "ratha", note: "high-mobility ugv", href: "/platforms#ratha" },
+      { label: "ratha", note: "high-mobility ugv", href: "/#ratha" },
       { label: "air", note: "coming soon" },
       { label: "sea", note: "coming soon" },
     ],
