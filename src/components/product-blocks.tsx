@@ -17,14 +17,14 @@ const PRODUCTS = [
   },
   {
     name: "ratha",
-    text: "our own unmanned vehicle, for rough ground.",
+    text: "our own unmanned vehicle.",
     button: "see ratha",
     href: "/#ratha",
     look: "bg-[var(--te-yellow)] text-black",
     src: "/images/ugv/front.webp",
     alt: "concept picture of ratha from the front, with a camera on a mast",
     top: "top-0",
-    fit: "object-contain object-bottom",
+    fit: "translate-x-[9%] object-contain object-bottom",
   },
   {
     name: "sutra",
